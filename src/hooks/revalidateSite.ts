@@ -19,6 +19,8 @@ function revalidateSite(context: RequestContext) {
   if (context.disableRevalidate) return
   try {
     revalidatePath('/', 'layout')
+    // sitemap.xml site layout'unun dışında; ayrıca yenilenmeli
+    revalidatePath('/sitemap.xml')
   } catch (err) {
     // Next isteği dışında (ör. `payload run` betiği) çağrılırsa Next hata fırlatır; kaydı engellemesin.
     console.warn('[revalidate] Site önbelleği yenilenemedi:', (err as Error).message)

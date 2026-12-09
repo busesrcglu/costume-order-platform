@@ -61,7 +61,12 @@ export default async function SearchPage({ searchParams }: Props) {
                 ? `"${q}" için ${result.totalDocs} ürün bulundu.`
                 : `"${q}" için ürün bulunamadı. Farklı bir kelime ya da ürün kodu deneyin.`}
             </p>
-            {result.docs.length > 0 && <ProductGrid products={result.docs} />}
+            {result.docs.length > 0 && (
+              <>
+                <h2 className="sr-only">Arama sonuçları</h2>
+                <ProductGrid products={result.docs} />
+              </>
+            )}
             <Pagination
               page={result.page ?? page}
               totalPages={result.totalPages}

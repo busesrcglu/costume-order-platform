@@ -12,6 +12,15 @@ import { formatPrice } from '@/lib/format'
 // Sepet: kalemler ürüne göre gruplu, her yaş ayrı satır. Fiyatlar sepete eklendiği andaki değerlerdir;
 // sipariş verilirken sunucu güncel fiyatla yeniden hesaplar ve fark varsa müşteriye bildirir.
 export function CartView({ minOrderTotal }: { minOrderTotal: number }) {
+  return (
+    // Sepet yüklenene kadar içerik boyu bilinmiyor; taban yükseklik düzen kaymasını önler
+    <div className="min-h-[60vh]">
+      <CartContent minOrderTotal={minOrderTotal} />
+    </div>
+  )
+}
+
+function CartContent({ minOrderTotal }: { minOrderTotal: number }) {
   const ready = useCartReady()
   const items = useCart((s) => s.items)
   const setQuantity = useCart((s) => s.setQuantity)

@@ -128,6 +128,6 @@ Yazı tipi Google Fonts'tan değil, `@fontsource-variable/nunito` paketinden gel
 - [x] **Gün 5** — Ürün detay: galeri, yaş × adet tablosu, sepete ekleme, JSON-LD, benzer ürünler
 - [x] **Gün 6** — Sepet + sipariş formu + teşekkür sayfası, header'da sepet rozeti
 - [x] **Gün 7** — Admin kolaylıkları: sipariş listesi, WhatsApp butonu, yazdırma, telefon numarası biçimlendirme
-- [ ] **Gün 8** — Yasal sayfalar, SEO, mobil cilalama
+- [x] **Gün 8** — Yasal sayfalar (taslak), dinamik footer, ETBİS alanı, sitemap/robots, favicon ve OG görseli, mobil Lighthouse ≥ 95, uçtan uca sipariş testi (Playwright)
 - [ ] **Gün 9** — Yayın: VPS, Docker, SSL, yedekleme
 - [ ] **Gün 10** — Test + arkadaşa panel eğitimi

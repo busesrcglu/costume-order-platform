@@ -90,6 +90,27 @@ export const SiteSettings: GlobalConfig = {
               type: 'text',
               admin: { placeholder: 'kullaniciadi (@ olmadan)' },
             },
+            {
+              name: 'etbisQr',
+              label: 'ETBİS karekodu',
+              type: 'upload',
+              relationTo: 'media',
+              admin: {
+                description:
+                  'ETBİS kaydı tamamlanınca e-devletten alınan karekod görselini yükle. Sitenin en altında görünür.',
+              },
+            },
+            {
+              name: 'etbisUrl',
+              label: 'ETBİS doğrulama linki',
+              type: 'text',
+              admin: {
+                description: 'Karekoda tıklanınca açılacak adres (ETBİS\'in verdiği doğrulama linki). İsteğe bağlı.',
+                placeholder: 'https://etbis.ticaret.gov.tr/tr/Home/SearchSiteResult?...',
+              },
+              validate: (value: string | null | undefined) =>
+                !value || /^https:\/\//.test(value) || 'Link https:// ile başlamalı',
+            },
           ],
         },
         {

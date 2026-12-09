@@ -19,6 +19,16 @@ type Errors = Record<string, string>
 // alanların altında gösterilir. Tarayıcının kendi uyarı balonları kapalı (noValidate), çünkü
 // dili tarayıcıya göre değişiyor.
 export function CheckoutForm({ minOrderTotal }: { minOrderTotal: number }) {
+  return (
+    // Sepet tarayıcıda yüklenene kadar içerik boyu bilinmiyor; sabit bir taban yükseklik
+    // footer'ın zıplamasını (düzen kayması) önler
+    <div className="min-h-[70vh]">
+      <CheckoutContent minOrderTotal={minOrderTotal} />
+    </div>
+  )
+}
+
+function CheckoutContent({ minOrderTotal }: { minOrderTotal: number }) {
   const router = useRouter()
   const ready = useCartReady()
   const items = useCart((s) => s.items)

@@ -272,3 +272,66 @@ export async function getSimilarProducts(productId: number, categoryIds: number[
   )
   return res.docs
 }
+
+/** Sabit sayfa (Hakkımızda, yasal metinler...). */
+export const getPageBySlug = cache(async (slug: string) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: slug } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: false,
+  })
+  return res.docs[0] ?? null
+})
+
+/** Footer sütunlarındaki sayfa linkleri. */
+export const getFooterPages = cache(async () => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'pages',
+    where: { footerGroup: { not_equals: 'yok' } },
+    sort: 'footerOrder',
+    pagination: false,
+    depth: 0,
+    overrideAccess: false,
+    select: { title: true, slug: true, footerGroup: true },
+  })
+  return res.docs
+})
+
+/** Footer'daki ETBİS karekodu için Site Ayarları (görsel dahil). */
+export const getSiteSettingsWithMedia = cache(async () => {
+  const payload = await getPayloadClient()
+  return payload.findGlobal({ slug: 'site-settings', depth: 1, overrideAccess: false })
+})
+
+/** sitemap.xml için tüm açık adresler. */
+export async function getSitemapEntries() {
+  const payload = await getPayloadClient()
+  const common = { pagination: false, depth: 0, overrideAccess: false } as const
+  const [products, categories, pages] = await Promise.all([
+    payload.find({
+      collection: 'products',
+      where: { isActive: { equals: true } },
+      select: { slug: true, updatedAt: true },
+      ...common,
+    }),
+    payload.find({ collection: 'categories', select: { slug: true, updatedAt: true }, ...common }),
+    payload.find({ collection: 'pages', select: { slug: true, updatedAt: true }, ...common }),
+  ])
+  return { products: products.docs, categories: categories.docs, pages: pages.docs }
+}
+
+export async function getAllPageSlugs() {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'pages',
+    pagination: false,
+    depth: 0,
+    overrideAccess: false,
+    select: { slug: true },
+  })
+  return res.docs.map((p) => p.slug).filter((s): s is string => Boolean(s))
+}

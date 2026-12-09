@@ -11,6 +11,7 @@ import { AgeGroups } from './collections/AgeGroups'
 import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Orders } from './collections/Orders'
+import { Pages } from './collections/Pages'
 import { Products } from './collections/Products'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
@@ -60,7 +61,7 @@ export default buildConfig({
     fallbackLanguage: 'tr',
   },
   // Admin menüsündeki sıra bu listedeki sırayı izler
-  collections: [Orders, Products, Categories, AgeGroups, Media, Users],
+  collections: [Orders, Products, Categories, AgeGroups, Pages, Media, Users],
   globals: [SiteSettings],
   email,
   editor: lexicalEditor(),

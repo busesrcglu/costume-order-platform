@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { formatPriceShort } from '@/lib/format'
 
 // "Nasıl sipariş verilir" şeridi. Sitede ödeme yok: sipariş talebi gelir, ödeme telefonda alınır.
@@ -47,6 +49,11 @@ export function HowToOrder({
             </li>
           ))}
         </ol>
+        <p className="mt-10 text-center">
+          <Link href="/siparis-nasil-verilir" className="text-[14px] text-rose underline underline-offset-2">
+            Ayrıntılı bilgi ve sık sorulan sorular
+          </Link>
+        </p>
       </div>
     </section>
   )

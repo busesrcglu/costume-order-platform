@@ -34,7 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     // Filtreli/sıralı adresler aynı içeriğin kopyası; arama motoruna tek adres bildir
     alternates: { canonical: `/kategori/${category.slug}` },
-    openGraph: { title: `${category.title} Kostümleri`, description },
+    // Alt sayfadaki openGraph üst layout'takinin yerine geçer; varsayılan görseli tekrar ver
+    openGraph: {
+      title: `${category.title} Kostümleri`,
+      description,
+      images: [{ url: '/og.png', width: 1200, height: 630 }],
+    },
   }
 }
 
@@ -76,6 +81,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       </div>
 
       <div className="mt-10">
+        {/* Ekran okuyucular için başlık sırası: h1 > h2 > ürün kartı (h3) */}
+        <h2 className="sr-only">Ürünler</h2>
         {result.docs.length > 0 ? (
           <ProductGrid products={result.docs} />
         ) : (

@@ -71,6 +71,7 @@ export interface Config {
     products: Product;
     categories: Category;
     'age-groups': AgeGroup;
+    pages: Page;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -84,6 +85,7 @@ export interface Config {
     products: ProductsSelect<false> | ProductsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     'age-groups': AgeGroupsSelect<false> | AgeGroupsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -372,6 +374,49 @@ export interface Category {
   createdAt: string;
 }
 /**
+ * Hakkımızda, SSS ve yasal metinler. Yasal sayfaların URL adını değiştirme: sipariş formundaki onay kutuları bu adreslere bağlı.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * İşaretlersen içeriğin altında Site Ayarları'ndaki telefon, WhatsApp, e-posta ve adres görünür.
+   */
+  showContactInfo?: boolean | null;
+  /**
+   * Boş bırakırsan otomatik oluşur. Sonradan değiştirirsen eski link çalışmaz.
+   */
+  slug?: string | null;
+  /**
+   * Sayfanın linki sitenin en altında hangi sütunda dursun?
+   */
+  footerGroup: 'kurumsal' | 'siparis' | 'yasal' | 'yok';
+  /**
+   * Küçük sayı önce gelir.
+   */
+  footerOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -437,6 +482,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'age-groups';
         value: number | AgeGroup;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'media';
@@ -586,6 +635,20 @@ export interface AgeGroupsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  content?: T;
+  showContactInfo?: T;
+  slug?: T;
+  footerGroup?: T;
+  footerOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -727,6 +790,14 @@ export interface SiteSetting {
   address?: string | null;
   instagram?: string | null;
   /**
+   * ETBİS kaydı tamamlanınca e-devletten alınan karekod görselini yükle. Sitenin en altında görünür.
+   */
+  etbisQr?: (number | null) | Media;
+  /**
+   * Karekoda tıklanınca açılacak adres (ETBİS'in verdiği doğrulama linki). İsteğe bağlı.
+   */
+  etbisUrl?: string | null;
+  /**
    * Sitenin en üstündeki pembe şeritte, minimum sipariş tutarının yanında görünür. Boş bırakılabilir.
    */
   announcement?: string | null;
@@ -746,6 +817,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   address?: T;
   instagram?: T;
+  etbisQr?: T;
+  etbisUrl?: T;
   announcement?: T;
   updatedAt?: T;
   createdAt?: T;

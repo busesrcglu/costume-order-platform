@@ -23,6 +23,13 @@ export const metadata: Metadata = {
   },
   description:
     '23 Nisan, milli bayramlar ve okul gösterileri için çocuk gösteri kostümleri. Okul ve kreşlere toplu sipariş.',
+  // Varsayılan paylaşım görseli (WhatsApp, Instagram vb.). Üretmek için: pnpm brand:assets
+  openGraph: {
+    type: 'website',
+    locale: 'tr_TR',
+    siteName: site.name,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: site.name }],
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

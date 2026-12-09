@@ -36,6 +36,14 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-rose;
   }
+
+  /* Odaklanılan form alanı yapışkan header'ın altında kalmasın (örn. hatalı alana odaklanınca) */
+  input,
+  select,
+  textarea,
+  [tabindex='-1'] {
+    scroll-margin-top: 6rem;
+  }
 }
 
 /* Admin'deki zengin metin alanları (kategori tanıtım yazısı, ürün açıklaması) */
