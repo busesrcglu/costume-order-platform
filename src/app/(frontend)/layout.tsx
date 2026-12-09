@@ -4,6 +4,7 @@ import '@fontsource-variable/nunito'
 import './globals.css'
 
 import { AnnouncementBar } from '@/components/AnnouncementBar'
+import { CartSync } from '@/components/CartSync'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { site } from '@/lib/site'
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <CartSync />
       </body>
     </html>
   )

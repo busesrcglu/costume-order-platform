@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { CartBadge } from '@/components/CartBadge'
 import { Logo } from '@/components/Logo'
 import { getMenuCategories } from '@/lib/payload'
 
@@ -68,12 +69,12 @@ export async function Header() {
             <SearchIcon />
           </Link>
           <Link
-            href="#"
+            href="/sepet"
             aria-label="Sepet"
             className="relative flex size-10 items-center justify-center rounded-full hover:bg-pearl"
           >
             <BagIcon />
-            {/* Gün 6'da sepet adedi buraya gelecek */}
+            <CartBadge />
           </Link>
         </div>
       </div>

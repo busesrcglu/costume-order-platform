@@ -3,18 +3,16 @@
 import Link from 'next/link'
 import { useState } from 'react'
 
+import { QuantityStepper } from '@/components/QuantityStepper'
 import { useCart } from '@/lib/cart'
 import { lineTotal } from '@/lib/cartItems'
 import { formatPrice, formatPriceShort } from '@/lib/format'
-import { MAX_LINE_QUANTITY } from '@/lib/limits'
 
 type Props = {
   product: { id: number; slug: string; title: string; code: string; price: number; image: string | null }
   ages: { id: number; label: string }[]
   minOrderTotal: number
 }
-
-const clamp = (n: number) => Math.max(0, Math.min(MAX_LINE_QUANTITY, Math.floor(n)))
 
 // Her yaş grubu için ayrı adet. "Sepete ekle" adedi > 0 olan her yaşı ayrı sepet satırı yapar.
 // Buradaki tutar sadece bilgi içindir; sipariş verilirken fiyat sunucuda yeniden hesaplanır.
@@ -28,7 +26,7 @@ export function AgeQuantityTable({ product, ages, minOrderTotal }: Props) {
 
   const set = (ageId: number, value: number) => {
     setAdded(null)
-    setQty((q) => ({ ...q, [ageId]: clamp(Number.isFinite(value) ? value : 0) }))
+    setQty((q) => ({ ...q, [ageId]: value }))
   }
 
   const addToCart = () => {
@@ -71,36 +69,8 @@ export function AgeQuantityTable({ product, ages, minOrderTotal }: Props) {
                   <label htmlFor={inputId}>{a.label}</label>
                 </th>
                 <td className="py-2.5">
-                  <div className="ml-auto flex w-fit items-center rounded-full border border-line">
-                    <button
-                      type="button"
-                      onClick={() => set(a.id, value - 1)}
-                      disabled={value === 0}
-                      aria-label={`${a.label} adedini azalt`}
-                      className="flex size-10 items-center justify-center rounded-full text-[18px] hover:bg-pearl disabled:text-line disabled:hover:bg-transparent"
-                    >
-                      −
-                    </button>
-                    <input
-                      id={inputId}
-                      type="text"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      autoComplete="off"
-                      value={value === 0 ? '' : String(value)}
-                      placeholder="0"
-                      onChange={(e) => set(a.id, Number(e.target.value.replace(/\D/g, '') || 0))}
-                      onFocus={(e) => e.currentTarget.select()}
-                      className="w-12 bg-transparent text-center text-[16px] tabular-nums placeholder:text-muted focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => set(a.id, value + 1)}
-                      aria-label={`${a.label} adedini artır`}
-                      className="flex size-10 items-center justify-center rounded-full text-[18px] hover:bg-pearl"
-                    >
-                      +
-                    </button>
+                  <div className="ml-auto w-fit">
+                    <QuantityStepper id={inputId} value={value} label={a.label} onChange={(n) => set(a.id, n)} />
                   </div>
                 </td>
               </tr>
