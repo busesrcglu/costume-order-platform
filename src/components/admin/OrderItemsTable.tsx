@@ -50,7 +50,7 @@ export function OrderItemsTable({ data }: UIFieldServerProps) {
           </tfoot>
         </table>
       </div>
-      <p className="ks-help">Tutarlar kargo hariçtir. Fiyatlar sipariş anındaki fiyatlardır.</p>
+      <p className="ks-help">Kargo ücretsizdir (satıcı karşılar). Fiyatlar sipariş anındaki fiyatlardır.</p>
     </div>
   )
 }

@@ -3,6 +3,8 @@ import type { CollectionConfig } from 'payload'
 import { anyone, authenticated } from '@/access'
 import { slugField } from '@/fields/slug'
 import { revalidateHooks } from '@/hooks/revalidateSite'
+import { rowActionsField } from '@/fields/rowActions'
+import { sortOrderField } from '@/fields/sortOrder'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -13,7 +15,7 @@ export const Categories: CollectionConfig = {
   admin: {
     group: 'Ürünler',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'order', 'showInMenu', 'updatedAt'],
+    defaultColumns: ['title', 'order', 'showInMenu', 'updatedAt', 'rowActions'],
     description: 'Sitenin üst menüsündeki kategoriler. Sırayı "Menü sırası" alanı belirler.',
   },
   defaultSort: 'order',
@@ -25,6 +27,7 @@ export const Categories: CollectionConfig = {
   },
   hooks: revalidateHooks,
   fields: [
+    rowActionsField(),
     {
       name: 'title',
       label: 'Kategori adı',
@@ -50,16 +53,15 @@ export const Categories: CollectionConfig = {
       },
     },
     slugField(['title']),
-    {
+    sortOrderField({
       name: 'order',
       label: 'Menü sırası',
-      type: 'number',
-      defaultValue: 10,
-      admin: {
-        position: 'sidebar',
-        description: 'Küçük sayı önce gelir (1, 2, 3...).',
-      },
-    },
+      collection: 'categories',
+      titleField: 'title',
+      noun: 'kategorisi',
+      position: 'sidebar',
+      description: 'Küçük sayı önce gelir (1, 2, 3...). Her kategorinin numarası farklı olmalı.',
+    }),
     {
       name: 'showInMenu',
       label: 'Üst menüde göster',

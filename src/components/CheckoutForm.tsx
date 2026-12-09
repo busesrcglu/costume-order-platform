@@ -11,6 +11,7 @@ import { cartTotals, groupCartItems, minimumProgress } from '@/lib/cartItems'
 import { cities } from '@/lib/cities'
 import { formatPrice } from '@/lib/format'
 import { formatTrPhone } from '@/lib/phone'
+import { legalLinks } from '@/lib/site'
 
 type Errors = Record<string, string>
 
@@ -115,6 +116,11 @@ function CheckoutContent({ minOrderTotal }: { minOrderTotal: number }) {
         quantity: i.quantity,
         unitPrice: i.unitPrice,
       })),
+      consents: {
+        preInfo: fd.get('preInfo') === 'on',
+        contract: fd.get('contract') === 'on',
+        kvkk: fd.get('kvkk') === 'on',
+      },
       website: text('website'),
       startedAt: startedAt.current,
     }
@@ -260,6 +266,19 @@ function CheckoutContent({ minOrderTotal }: { minOrderTotal: number }) {
           />
         </fieldset>
 
+        <fieldset className="space-y-3">
+          <legend className="sr-only">Onaylar</legend>
+          <Consent name="preInfo" error={err('consents.preInfo')}>
+            <LegalLink {...legalLinks.preInfo} />&apos;nu okudum ve onaylıyorum.
+          </Consent>
+          <Consent name="contract" error={err('consents.contract')}>
+            <LegalLink {...legalLinks.contract} />&apos;ni okudum ve onaylıyorum.
+          </Consent>
+          <Consent name="kvkk" error={err('consents.kvkk')}>
+            <LegalLink {...legalLinks.kvkk} />&apos;ni okudum.
+          </Consent>
+        </fieldset>
+
         {/* Honeypot: insanlar görmez ve boş bırakır; botlar doldurur */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label htmlFor="website">Web siteniz</label>
@@ -299,7 +318,11 @@ function CheckoutContent({ minOrderTotal }: { minOrderTotal: number }) {
               <dd className="tabular-nums">{count}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-muted">Ara toplam</dt>
+              <dt className="text-muted">Kargo</dt>
+              <dd>Ücretsiz</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-muted">Toplam</dt>
               <dd className="text-[18px] font-bold tabular-nums">{formatPrice(total)}</dd>
             </div>
           </dl>
@@ -391,5 +414,32 @@ function Field({ name, label, error, required, multiline, hint, format, ...rest 
       )}
       <FieldError id={`${name}-error`} message={error} />
     </div>
+  )
+}
+
+function Consent({ name, error, children }: { name: string; error?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label className="flex cursor-pointer items-start gap-3 text-[14px] leading-relaxed">
+        <input
+          type="checkbox"
+          name={name}
+          data-field={`consents.${name}`}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${name}-error` : undefined}
+          className="mt-1 size-[18px] shrink-0 accent-rose"
+        />
+        <span>{children}</span>
+      </label>
+      <FieldError id={`${name}-error`} message={error} />
+    </div>
+  )
+}
+
+function LegalLink({ label, href }: { label: string; href: string }) {
+  return (
+    <Link href={href} target="_blank" className="font-semibold text-rose underline underline-offset-2">
+      {label}
+    </Link>
   )
 }

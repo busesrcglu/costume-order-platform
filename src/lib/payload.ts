@@ -273,7 +273,7 @@ export async function getSimilarProducts(productId: number, categoryIds: number[
   return res.docs
 }
 
-/** Sabit sayfa (Hakkımızda, SSS...). */
+/** Sabit sayfa (Hakkımızda, yasal metinler...). */
 export const getPageBySlug = cache(async (slug: string) => {
   const payload = await getPayloadClient()
   const res = await payload.find({

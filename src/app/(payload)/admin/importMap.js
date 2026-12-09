@@ -1,3 +1,4 @@
+import { RowActions as RowActions_4ac536b05bcf7dd66a6c577ab1ace490 } from '../../../components/admin/RowActions'
 import { OrderActions as OrderActions_42735e497e40d1f2d21d56bf07558f53 } from '../../../components/admin/OrderActions'
 import { CustomerCell as CustomerCell_0b36cec6bfaee6492036b2264e0839a1 } from '../../../components/admin/Cells'
 import { OrderStatusCell as OrderStatusCell_0b36cec6bfaee6492036b2264e0839a1 } from '../../../components/admin/Cells'
@@ -35,6 +36,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/components/admin/RowActions#RowActions": RowActions_4ac536b05bcf7dd66a6c577ab1ace490,
   "/components/admin/OrderActions#OrderActions": OrderActions_42735e497e40d1f2d21d56bf07558f53,
   "/components/admin/Cells#CustomerCell": CustomerCell_0b36cec6bfaee6492036b2264e0839a1,
   "/components/admin/Cells#OrderStatusCell": OrderStatusCell_0b36cec6bfaee6492036b2264e0839a1,

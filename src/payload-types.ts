@@ -139,6 +139,7 @@ export interface UserAuthOperations {
  */
 export interface Order {
   id: number;
+  rowActions?: string | null;
   customerSummary?: string | null;
   /**
    * Kendiliğinden verilir. Müşteriyle konuşurken bu numarayı kullan.
@@ -177,7 +178,7 @@ export interface Order {
   }[];
   itemCount: number;
   /**
-   * Kargo hariç.
+   * Kargo ücretsiz (satıcı karşılar).
    */
   subtotal: number;
   /**
@@ -186,6 +187,14 @@ export interface Order {
   shipping?: {
     carrier?: string | null;
     trackingNo?: string | null;
+  };
+  /**
+   * Müşterinin sözleşmeleri onayladığı zamanlar.
+   */
+  consents: {
+    preInfoAcceptedAt: string;
+    contractAcceptedAt: string;
+    kvkkAcceptedAt: string;
   };
   /**
    * Sadece yöneticiler görür; müşteriye gitmez. Örn: "Kaparo alındı, 12 Mayıs teslim".
@@ -202,6 +211,7 @@ export interface Order {
  */
 export interface Product {
   id: number;
+  rowActions?: string | null;
   title: string;
   /**
    * Örn: GK-1001
@@ -261,6 +271,7 @@ export interface Product {
  */
 export interface Media {
   id: number;
+  rowActions?: string | null;
   /**
    * Görselde ne olduğunu kısaca yaz. Örn: "Kırmızı tütü etekli 23 Nisan kostümü". Google ve ekran okuyucular için.
    */
@@ -311,12 +322,13 @@ export interface Media {
  */
 export interface AgeGroup {
   id: number;
+  rowActions?: string | null;
   /**
    * Örn: "3-4 Yaş"
    */
   label: string;
   /**
-   * Küçükten büyüğe sıralanır.
+   * Küçükten büyüğe sıralanır. Her yaş grubunun numarası farklı olmalı.
    */
   order: number;
   updatedAt: string;
@@ -330,6 +342,7 @@ export interface AgeGroup {
  */
 export interface Category {
   id: number;
+  rowActions?: string | null;
   title: string;
   /**
    * Ana sayfadaki kategori kutularında kullanılır (isteğe bağlı).
@@ -358,21 +371,22 @@ export interface Category {
    */
   slug?: string | null;
   /**
-   * Küçük sayı önce gelir (1, 2, 3...).
+   * Küçük sayı önce gelir (1, 2, 3...). Her kategorinin numarası farklı olmalı.
    */
-  order?: number | null;
+  order: number;
   showInMenu?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Hakkımızda, İletişim, SSS gibi sabit sayfalar. Footer'daki yerini ve sırasını buradan seçebilirsin.
+ * Hakkımızda, SSS ve yasal metinler. Yasal sayfaların URL adını değiştirme: sipariş formundaki onay kutuları bu adreslere bağlı.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
 export interface Page {
   id: number;
+  rowActions?: string | null;
   title: string;
   content: {
     root: {
@@ -400,11 +414,11 @@ export interface Page {
   /**
    * Sayfanın linki sitenin en altında hangi sütunda dursun?
    */
-  footerGroup: 'kurumsal' | 'siparis' | 'yok';
+  footerGroup: 'kurumsal' | 'siparis' | 'yasal' | 'yok';
   /**
-   * Küçük sayı önce gelir.
+   * Aynı footer grubunda küçük sayı önce gelir. Bir grupta her sayfanın numarası farklı olmalı.
    */
-  footerOrder?: number | null;
+  footerOrder: number;
   updatedAt: string;
   createdAt: string;
 }
@@ -414,6 +428,7 @@ export interface Page {
  */
 export interface User {
   id: number;
+  rowActions?: string | null;
   name: string;
   updatedAt: string;
   createdAt: string;
@@ -534,6 +549,7 @@ export interface PayloadMigration {
  * via the `definition` "orders_select".
  */
 export interface OrdersSelect<T extends boolean = true> {
+  rowActions?: T;
   customerSummary?: T;
   orderNo?: T;
   status?: T;
@@ -570,6 +586,13 @@ export interface OrdersSelect<T extends boolean = true> {
         carrier?: T;
         trackingNo?: T;
       };
+  consents?:
+    | T
+    | {
+        preInfoAcceptedAt?: T;
+        contractAcceptedAt?: T;
+        kvkkAcceptedAt?: T;
+      };
   adminNote?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -579,6 +602,7 @@ export interface OrdersSelect<T extends boolean = true> {
  * via the `definition` "products_select".
  */
 export interface ProductsSelect<T extends boolean = true> {
+  rowActions?: T;
   title?: T;
   code?: T;
   images?: T;
@@ -599,6 +623,7 @@ export interface ProductsSelect<T extends boolean = true> {
  * via the `definition` "categories_select".
  */
 export interface CategoriesSelect<T extends boolean = true> {
+  rowActions?: T;
   title?: T;
   image?: T;
   description?: T;
@@ -613,6 +638,7 @@ export interface CategoriesSelect<T extends boolean = true> {
  * via the `definition` "age-groups_select".
  */
 export interface AgeGroupsSelect<T extends boolean = true> {
+  rowActions?: T;
   label?: T;
   order?: T;
   updatedAt?: T;
@@ -623,6 +649,7 @@ export interface AgeGroupsSelect<T extends boolean = true> {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
+  rowActions?: T;
   title?: T;
   content?: T;
   showContactInfo?: T;
@@ -637,6 +664,7 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  rowActions?: T;
   alt?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -689,6 +717,7 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  rowActions?: T;
   name?: T;
   updatedAt?: T;
   createdAt?: T;

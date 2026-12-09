@@ -9,7 +9,7 @@ import { richTextToPlain, truncate } from '@/lib/richtext'
 
 type Props = { params: Promise<{ slug: string }> }
 
-// Admin'deki "Sayfalar": /hakkimizda, /sss ...
+// Admin'deki "Sayfalar": /hakkimizda, /kvkk-aydinlatma-metni ...
 // Olmayan tek parçalı adresler de buraya gelir ve 404 olur.
 export async function generateStaticParams() {
   const slugs = await getAllPageSlugs()

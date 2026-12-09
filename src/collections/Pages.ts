@@ -3,14 +3,17 @@ import type { CollectionConfig } from 'payload'
 import { anyone, authenticated } from '@/access'
 import { slugField } from '@/fields/slug'
 import { revalidateHooks } from '@/hooks/revalidateSite'
+import { rowActionsField } from '@/fields/rowActions'
+import { sortOrderField } from '@/fields/sortOrder'
 
 export const FOOTER_GROUPS = [
   { label: 'Kurumsal', value: 'kurumsal' },
   { label: 'Sipariş', value: 'siparis' },
+  { label: 'Yasal', value: 'yasal' },
   { label: 'Footer\'da gösterme', value: 'yok' },
 ] as const
 
-// Hakkımızda, SSS gibi sabit içerikli sayfalar. Adresleri: /<url-adı>
+// Hakkımızda, SSS, yasal metinler gibi sabit içerikli sayfalar. Adresleri: /<url-adı>
 export const Pages: CollectionConfig = {
   slug: 'pages',
   labels: {
@@ -20,8 +23,9 @@ export const Pages: CollectionConfig = {
   admin: {
     group: 'Ayarlar',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'slug', 'footerGroup', 'updatedAt'],
-    description: 'Hakkımızda, İletişim, SSS gibi sabit sayfalar. Footer\'daki yerini ve sırasını buradan seçebilirsin.',
+    defaultColumns: ['title', 'slug', 'footerGroup', 'updatedAt', 'rowActions'],
+    description:
+      'Hakkımızda, SSS ve yasal metinler. Yasal sayfaların URL adını değiştirme: sipariş formundaki onay kutuları bu adreslere bağlı.',
   },
   defaultSort: 'title',
   access: {
@@ -32,6 +36,7 @@ export const Pages: CollectionConfig = {
   },
   hooks: revalidateHooks,
   fields: [
+    rowActionsField(),
     {
       name: 'title',
       label: 'Sayfa başlığı',
@@ -63,12 +68,15 @@ export const Pages: CollectionConfig = {
       options: [...FOOTER_GROUPS],
       admin: { position: 'sidebar', description: 'Sayfanın linki sitenin en altında hangi sütunda dursun?' },
     },
-    {
+    sortOrderField({
       name: 'footerOrder',
       label: 'Footer sırası',
-      type: 'number',
-      defaultValue: 10,
-      admin: { position: 'sidebar', description: 'Küçük sayı önce gelir.' },
-    },
+      collection: 'pages',
+      titleField: 'title',
+      noun: 'sayfası',
+      scopeField: 'footerGroup',
+      position: 'sidebar',
+      description: 'Aynı footer grubunda küçük sayı önce gelir. Bir grupta her sayfanın numarası farklı olmalı.',
+    }),
   ],
 }

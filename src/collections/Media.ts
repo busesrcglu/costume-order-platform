@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { rowActionsField } from '@/fields/rowActions'
 
 // Ürün ve kategori görselleri.
 // Referans tasarımdaki gibi ürün fotoğrafları dikey (2:3) gösterilecek.
@@ -10,12 +11,14 @@ export const Media: CollectionConfig = {
     plural: 'Görseller',
   },
   admin: {
+    defaultColumns: ['filename', 'alt', 'updatedAt', 'rowActions'],
     group: 'Ürünler',
   },
   access: {
     read: () => true,
   },
   fields: [
+    rowActionsField(),
     {
       name: 'alt',
       label: 'Açıklama (alt metin)',

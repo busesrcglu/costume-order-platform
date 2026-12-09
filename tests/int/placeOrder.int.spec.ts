@@ -34,6 +34,7 @@ const baseInput = () => ({
       unitPrice: product.price,
     },
   ],
+  consents: { preInfo: true, contract: true, kvkk: true },
   website: '',
   startedAt: Date.now() - 10_000,
 })
@@ -65,6 +66,7 @@ describe('sipariş oluşturma (veritabanı)', () => {
     expect(order.customer.phone).toBe('05320000000')
     expect(order.items[0]).toMatchObject({ productTitle: product.title, productCode: product.code, unitPrice: product.price })
     expect(order.subtotal).toBeGreaterThanOrEqual(5000)
+    expect(order.consents.kvkkAcceptedAt).toBeTruthy()
   })
 
   it('minimum tutarın altındaki sepeti reddeder', async () => {

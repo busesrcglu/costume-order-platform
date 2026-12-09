@@ -22,7 +22,7 @@ Giriş yapınca ana ekranda üç bölüm görürsünüz:
 |---|---|
 | **Siparişler** | Siteden gelen sipariş talepleri |
 | **Ürünler** | Ürünler, kategoriler, yaş grupları, görseller |
-| **Ayarlar** | Sayfalar (Hakkımızda, SSS…), yöneticiler, site ayarları |
+| **Ayarlar** | Sayfalar (Hakkımızda, yasal metinler…), yöneticiler, site ayarları |
 
 Sol üstteki **☰** düğmesi menüyü açar. Menünün en üstündeki **"Yeni siparişler"** kutusu, henüz
 ilgilenmediğiniz sipariş sayısını gösterir; tıklayınca doğrudan o siparişler açılır.
@@ -43,6 +43,22 @@ yazar (müşteri bilgileri güvenlik için e-postaya konmaz); ayrıntılar panel
 kaç sipariş olduğunu gösterir. Arama kutusuna sipariş numarası yazarak da bulabilirsiniz.
 
 ![Sipariş listesi](panel-kilavuzu/02-siparisler.png)
+
+Her satırın sonundaki **İşlemler** kolonunda iki düğme vardır:
+- **Düzenle:** siparişin ayrıntısını açar (sipariş numarasına tıklamakla aynı).
+- **Sil:** önce "Silinsin mi?" diye sorar; **Evet, sil** derseniz silinir, geri alınamaz.
+  Vazgeçilen siparişleri silmeyin, durumunu **İptal** yapın.
+
+### Birden çok kaydı aynı anda değiştirme
+
+Her listede satırların başındaki kutucuklarla birden çok kayıt seçebilirsiniz. Seçince sağ üstte
+iki düğme çıkar:
+- **Düzenle (toplu):** seçtiğiniz kayıtların hepsine aynı değeri yazar. Açılan pencerede
+  "Düzenlenecek alanları seçin" kutusundan alanı seçin, değeri girin, **Kaydet**'e basın.
+  Örnekler: beş siparişi birden **Kargoda** yapmak, on ürünün **Sitede göster** işaretini birden
+  kaldırmak. Sıra numaraları (menü sırası, yaş sırası, footer sırası) toplu değiştirilemez; her
+  kaydın numarası farklı olmalı.
+- **Sil (toplu):** seçtiğiniz kayıtların hepsini siler. Geri alınamaz; dikkatli kullanın.
 
 ### Bir siparişin adımları
 
@@ -83,8 +99,8 @@ Dikiş için yaş ve adet listesi. Fiyat yazmaz. Her satırın yanında işaretl
 
 ![Ürün listesi](panel-kilavuzu/05-urunler.png)
 
-> Listede fotoğraf görünmüyorsa: arama kutusunun yanındaki **Sütunlar** düğmesine basın ve
-> **Fotoğraflar**'ı seçin. Bu seçim hatırlanır.
+> Listede bir kolon (örneğin **Fotoğraflar** ya da **İşlemler**) görünmüyorsa: arama kutusunun
+> yanındaki **Sütunlar** düğmesine basın ve o kolonu seçin. Bu seçim hatırlanır.
 
 ### Yeni ürün ekleme
 
@@ -116,7 +132,8 @@ Bitirince **Kaydet**'e basın.
 ### Ürünü kaldırma
 
 Satıştan kalkan bir ürünü **silmek yerine "Sitede göster" işaretini kaldırın.** Eski siparişler
-etkilenmez, ürünü sonra tekrar açabilirsiniz.
+etkilenmez, ürünü sonra tekrar açabilirsiniz. Listedeki **Sil** düğmesi ürünü tamamen siler; sadece yanlışlıkla
+eklenmiş ürünler için kullanın.
 
 ### Dikkat: "URL adı"
 
@@ -132,7 +149,10 @@ değiştirmeyin:** müşterilerin paylaştığı ya da Google'daki eski bağlant
 
 ![Kategori ekranı](panel-kilavuzu/07-kategori.png)
 
-- **Menü sırası:** küçük sayı önce gelir (1, 2, 3…).
+- **Menü sırası:** küçük sayı önce gelir (1, 2, 3…). Her kategoriye farklı bir numara verin; aynı
+  numarayı girerseniz panel hangi kategoride kullanıldığını söyler. Yeni kategori kendiliğinden en
+  sona eklenir. İki kategorinin yerini değiştirmek için önce birine boş bir numara verin (örn. 99),
+  sonra diğerini düzeltin.
 - **Üst menüde göster:** işareti kaldırırsanız kategori menüde görünmez.
 - **Kapak görseli:** ana sayfadaki kategori kutusunda görünür (zorunlu değil).
 - **Tanıtım yazısı:** kategori sayfasının altında çıkar. Google'da bulunmak için 2–3 paragraf
@@ -165,12 +185,22 @@ gerekirse buradan ekleyin. **Sıra** alanı, yaşların ürün sayfasındaki sı
 
 ## 6. Sayfalar
 
-**Ayarlar › Sayfalar**: Hakkımızda, İletişim, Sipariş nasıl verilir, Sıkça Sorulan Sorular.
-Metni değiştirip **Kaydet**'e basmanız yeterli. Yeni bir sayfa da ekleyebilirsiniz.
+**Ayarlar › Sayfalar**: sitenin altındaki (footer) üç gruptaki sayfalar:
+
+- **Kurumsal:** Hakkımızda, İletişim
+- **Sipariş:** Sipariş nasıl verilir, Teslimat ve Kargo, Sıkça Sorulan Sorular
+- **Yasal:** Ön Bilgilendirme Formu, Mesafeli Satış Sözleşmesi, İade ve Cayma Koşulları,
+  KVKK Aydınlatma Metni, Gizlilik ve Çerez Politikası
+
+Metni değiştirip **Kaydet**'e basmanız yeterli.
 
 - **Footer'daki yeri:** sayfanın sitenin altındaki hangi başlık altında görüneceği.
-- Bazı sayfalar taslaktır: [köşeli parantez] içindeki yerleri doldurun ve en üstteki "TASLAK"
-  satırını silin.
+- **Yayından önce:** sayfalardaki [köşeli parantez] bilgileri (şirket unvanı, adres, vergi no…)
+  doldurun ve en üstteki "TASLAK" satırını silin.
+- Yasal sayfaların **URL adını değiştirmeyin**; sipariş formundaki onay kutuları bu sayfalara bağlıdır.
+- Kargo firması ya da kargo ücreti (şu an ücretsiz) değişirse Teslimat ve Kargo, SSS, Ön Bilgilendirme
+  Formu, Mesafeli Satış Sözleşmesi ve İade ve Cayma sayfalarını birlikte güncelleyin. Sepetteki
+  "Kargo: Ücretsiz" yazısı için teknik sorumluya haber verin.
 
 ---
 

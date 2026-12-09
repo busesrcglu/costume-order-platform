@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { activeOrAuthenticated, authenticated } from '@/access'
 import { slugField } from '@/fields/slug'
 import { revalidateHooks } from '@/hooks/revalidateSite'
+import { rowActionsField } from '@/fields/rowActions'
 
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -13,7 +14,7 @@ export const Products: CollectionConfig = {
   admin: {
     group: 'Ürünler',
     useAsTitle: 'title',
-    defaultColumns: ['images', 'title', 'code', 'price', 'categories', 'isActive'],
+    defaultColumns: ['images', 'title', 'code', 'price', 'categories', 'isActive', 'rowActions'],
     listSearchableFields: ['title', 'code'],
     description: 'Sitede satılan kostümler. Fiyat tüm yaş grupları için aynıdır.',
   },
@@ -26,6 +27,7 @@ export const Products: CollectionConfig = {
   },
   hooks: revalidateHooks,
   fields: [
+    rowActionsField(),
     {
       type: 'row',
       fields: [

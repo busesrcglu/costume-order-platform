@@ -2,6 +2,8 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '@/access'
 import { revalidateHooks } from '@/hooks/revalidateSite'
+import { rowActionsField } from '@/fields/rowActions'
+import { sortOrderField } from '@/fields/sortOrder'
 
 // Yaş grupları ayrı bir liste olarak tutuluyor; böylece her üründe aynı yazımla
 // seçilir ("3-4 Yaş" / "3-4 yaş" / "3 - 4" karmaşası olmaz) ve sitede yaşa göre
@@ -15,7 +17,7 @@ export const AgeGroups: CollectionConfig = {
   admin: {
     group: 'Ürünler',
     useAsTitle: 'label',
-    defaultColumns: ['label', 'order'],
+    defaultColumns: ['label', 'order', 'rowActions'],
     description: 'Ürünlerde seçilebilen yaş aralıkları. Sırayı "Sıra" alanı belirler.',
   },
   defaultSort: 'order',
@@ -27,6 +29,7 @@ export const AgeGroups: CollectionConfig = {
   },
   hooks: revalidateHooks,
   fields: [
+    rowActionsField(),
     {
       name: 'label',
       label: 'Yaş aralığı',
@@ -35,13 +38,13 @@ export const AgeGroups: CollectionConfig = {
       unique: true,
       admin: { description: 'Örn: "3-4 Yaş"' },
     },
-    {
+    sortOrderField({
       name: 'order',
       label: 'Sıra',
-      type: 'number',
-      required: true,
-      defaultValue: 10,
-      admin: { description: 'Küçükten büyüğe sıralanır.' },
-    },
+      collection: 'age-groups',
+      titleField: 'label',
+      noun: 'yaş grubu',
+      description: 'Küçükten büyüğe sıralanır. Her yaş grubunun numarası farklı olmalı.',
+    }),
   ],
 }

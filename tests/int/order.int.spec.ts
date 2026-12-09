@@ -121,6 +121,7 @@ describe('form doğrulama', () => {
       address: 'Örnek Mah. 1. Sok. No: 2',
     },
     items: [{ productId: 10, ageGroupId: 1, quantity: 4, unitPrice: 1250 }],
+    consents: { preInfo: true, contract: true, kvkk: true },
     startedAt: Date.now() - 10_000,
   }
 
@@ -129,6 +130,11 @@ describe('form doğrulama', () => {
     expect(res.success).toBe(true)
     expect(res.data?.customer.phone).toBe('05321234567')
     expect(res.data?.customer.email).toBe('')
+  })
+
+  it('onay kutuları işaretlenmemişse reddeder', () => {
+    const res = orderInputSchema.safeParse({ ...valid, consents: { preInfo: true, contract: false, kvkk: true } })
+    expect(res.success).toBe(false)
   })
 
   it('sıfır veya ondalık adedi reddeder', () => {

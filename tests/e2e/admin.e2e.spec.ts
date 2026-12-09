@@ -38,4 +38,43 @@ test.describe('Admin Panel', () => {
     const editViewArtifact = page.locator('input[name="email"]')
     await expect(editViewArtifact).toBeVisible()
   })
+  test('satırdaki Düzenle / Sil düğmeleri çalışır', async () => {
+    const base = 'http://localhost:3000'
+    // Geçici kayıt: listede başka hiçbir şeyle karışmasın
+    const label = `E2E Yaş ${Date.now()}`
+    // Payload çerezli API isteklerini sadece kendi sitesinden (Origin) kabul eder (CSRF koruması)
+    const headers = { Origin: base }
+    const res = await page.request.post(`${base}/api/age-groups`, { data: { label, order: 999 }, headers })
+    expect(res.ok(), `${res.status()} ${await res.text()}`).toBeTruthy()
+    const { doc } = (await res.json()) as { doc: { id: number } }
+
+    try {
+      await page.goto(`${base}/admin/collections/age-groups?limit=100`)
+      await expect(page).toHaveURL(/sort=|limit=/)
+      const row = page.locator('tr', { hasText: label })
+      await expect(row).toBeVisible()
+
+      // Düzenle: kaydın düzenleme sayfası
+      await expect(row.getByRole('link', { name: 'Düzenle' })).toHaveAttribute(
+        'href',
+        `/admin/collections/age-groups/${doc.id}`,
+      )
+
+      // Sil önce onay sorar; Vazgeç bir şey silmez
+      await row.getByRole('button', { name: 'Sil' }).click()
+      await expect(row.getByText('Silinsin mi? Geri alınamaz.')).toBeVisible()
+      await row.getByRole('button', { name: 'Vazgeç' }).click()
+      await expect(row.getByRole('button', { name: 'Sil' })).toBeVisible()
+
+      // Evet, sil: satır listeden kalkar
+      await row.getByRole('button', { name: 'Sil' }).click()
+      await row.getByRole('button', { name: 'Evet, sil' }).click()
+      await expect(page.locator('tr', { hasText: label })).toHaveCount(0)
+      const after = await page.request.get(`${base}/api/age-groups/${doc.id}`, { headers })
+      expect(after.status()).toBe(404)
+    } finally {
+      // Test yarıda kalırsa kayıt dev veritabanında kalmasın
+      await page.request.delete(`${base}/api/age-groups/${doc.id}`, { headers })
+    }
+  })
 })

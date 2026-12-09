@@ -137,7 +137,11 @@ function CartContent({ minOrderTotal }: { minOrderTotal: number }) {
               <dd className="tabular-nums">{count}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-muted">Ara toplam</dt>
+              <dt className="text-muted">Kargo</dt>
+              <dd>Ücretsiz</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-muted">Toplam</dt>
               <dd className="text-[18px] font-bold tabular-nums">{formatPrice(total)}</dd>
             </div>
           </dl>

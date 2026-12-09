@@ -3,6 +3,7 @@ import type { CollectionAfterChangeHook, CollectionConfig, FieldAccess } from 'p
 import { authenticated } from '@/access'
 import { phoneAdmin } from '@/fields/phone'
 import { normalizeTrMobile, TR_MOBILE_ERROR } from '@/lib/phone'
+import { rowActionsField } from '@/fields/rowActions'
 
 export const ORDER_STATUSES = [
   { label: 'Yeni', value: 'yeni' },
@@ -47,7 +48,7 @@ export const Orders: CollectionConfig = {
   admin: {
     group: 'Siparişler',
     useAsTitle: 'orderNo',
-    defaultColumns: ['orderNo', 'customerSummary', 'itemCount', 'subtotal', 'status', 'createdAt'],
+    defaultColumns: ['orderNo', 'customerSummary', 'itemCount', 'subtotal', 'status', 'createdAt', 'rowActions'],
     listSearchableFields: ['orderNo', 'customer.name', 'customer.institution', 'customer.phone'],
     description:
       'Siteden gelen sipariş talepleri. Müşteriyi arayıp ödemeyi aldıktan sonra durumu "Hazırlanıyor" yap.',
@@ -67,6 +68,7 @@ export const Orders: CollectionConfig = {
     afterChange: [assignOrderNo],
   },
   fields: [
+    rowActionsField({ deleteHint: 'Vazgeçilen siparişleri silmek yerine İptal yapın.' }),
     {
       // Yan sütunda: Ara, WhatsApp'tan yaz, atölye çıktısı
       name: 'actions',
@@ -88,6 +90,7 @@ export const Orders: CollectionConfig = {
       admin: {
         readOnly: true,
         disableListFilter: true,
+        disableBulkEdit: true,
         condition: () => false,
         components: { Cell: '/components/admin/Cells#CustomerCell' },
       },
@@ -227,7 +230,7 @@ export const Orders: CollectionConfig = {
           admin: {
             readOnly: true,
             width: '50%',
-            description: 'Kargo hariç.',
+            description: 'Kargo ücretsiz (satıcı karşılar).',
             components: { Cell: '/components/admin/Cells#PriceCell' },
           },
         },
@@ -245,7 +248,14 @@ export const Orders: CollectionConfig = {
         {
           type: 'row',
           fields: [
-            { name: 'carrier', label: 'Kargo firması', type: 'text', admin: { width: '50%' } },
+            {
+              name: 'carrier',
+              label: 'Kargo firması',
+              type: 'text',
+              // Anlaşmalı firma; farklı bir firmayla gönderilirse elle değiştirilir
+              defaultValue: 'Yurtiçi Kargo',
+              admin: { width: '50%' },
+            },
             {
               name: 'trackingNo',
               label: 'Takip numarası',
@@ -257,6 +267,39 @@ export const Orders: CollectionConfig = {
                 'Durumu "Kargoda" yapmak için takip numarası zorunlu.',
             },
           ],
+        },
+      ],
+    },
+    {
+      name: 'consents',
+      label: 'Müşteri onayları',
+      type: 'group',
+      access: { update: neverUpdate },
+      admin: {
+        readOnly: true,
+        description: 'Müşterinin sözleşmeleri onayladığı zamanlar.',
+      },
+      fields: [
+        {
+          name: 'preInfoAcceptedAt',
+          label: 'Ön bilgilendirme formu',
+          type: 'date',
+          required: true,
+          admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy HH:mm' } },
+        },
+        {
+          name: 'contractAcceptedAt',
+          label: 'Mesafeli satış sözleşmesi',
+          type: 'date',
+          required: true,
+          admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy HH:mm' } },
+        },
+        {
+          name: 'kvkkAcceptedAt',
+          label: 'KVKK aydınlatma metni',
+          type: 'date',
+          required: true,
+          admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy HH:mm' } },
         },
       ],
     },

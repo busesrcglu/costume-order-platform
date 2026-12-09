@@ -30,6 +30,10 @@ Docker + Caddy
   age-group × quantity table, JSON-LD, sitemap and Open Graph images.
 - **Order requests, no online payment:** the customer submits a request with a minimum cart total
   (5,000 TL, editable in the admin). The owner calls the customer and takes payment offline.
+- **Legal pages written for this flow:** pre-contract information, distance sales contract,
+  returns, privacy notice (KVKK) and a privacy/cookie policy, all describing how this business
+  actually works (contract formed on phone confirmation, made-to-order goods, no tracking
+  cookies). Consent timestamps are stored on each order.
 - **Admin panel for a non-technical owner:** color-coded status badges and one-click status
   filters, a "new orders" counter in the menu, an order table with totals, tap-to-call and
   WhatsApp buttons (`wa.me` deep link with a prefilled message), and a printable workshop sheet
@@ -243,6 +247,6 @@ Yazı tipi Google Fonts'tan değil, `@fontsource-variable/nunito` paketinden gel
 - [x] **Gün 5** — Ürün detay: galeri, yaş × adet tablosu, sepete ekleme, JSON-LD, benzer ürünler
 - [x] **Gün 6** — Sepet + sipariş formu + teşekkür sayfası, header'da sepet rozeti
 - [x] **Gün 7** — Admin kolaylıkları: sipariş listesi, WhatsApp butonu, yazdırma, telefon numarası biçimlendirme
-- [x] **Gün 8** — Sabit sayfalar (taslak), dinamik footer, ETBİS alanı, sitemap/robots, favicon ve OG görseli, mobil Lighthouse ≥ 95, uçtan uca sipariş testi (Playwright)
+- [x] **Gün 8** — Sabit ve yasal sayfalar (taslak), dinamik footer, ETBİS alanı, sitemap/robots, favicon ve OG görseli, mobil Lighthouse ≥ 95, uçtan uca sipariş testi (Playwright)
 - [~] **Gün 9** — Yayın hazırlığı: Docker (standalone), Caddy (SSL), migration, yedekleme ve sunucu betikleri, `docs/yayin.md` (VPS gelince kurulacak)
 - [~] **Gün 10** — Uçtan uca test siparişin admin'de görünmesine kadar uzatıldı, admin'deki Türkçe çeviri hataları düzeltildi, [panel kılavuzu](docs/panel-kilavuzu.md) ekran görüntüleriyle. Kalan: gerçek telefonda test, arkadaşa eğitim, ilk gerçek ürünler

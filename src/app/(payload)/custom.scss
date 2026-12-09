@@ -270,3 +270,66 @@
     color: #fff;
   }
 }
+
+// --- Liste tablosu: satır işlemleri (Düzenle / Sil) ---------------------------------
+.ks-rowactions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ks-rowactions--confirm {
+  white-space: normal;
+  max-width: 280px;
+}
+
+.ks-rowactions__question {
+  width: 100%;
+  font-size: 13px;
+  color: var(--theme-text);
+}
+
+.ks-rowbtn {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--theme-elevation-500);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.ks-rowbtn--danger-ghost {
+  border-color: transparent;
+  color: var(--theme-error-500);
+
+  &:hover {
+    border-color: var(--theme-error-250);
+  }
+}
+
+.ks-rowbtn--danger {
+  border-color: var(--theme-error-500);
+  background: var(--theme-error-500);
+  color: #fff;
+
+  &:hover {
+    border-color: var(--theme-error-600);
+    background: var(--theme-error-600);
+  }
+}
