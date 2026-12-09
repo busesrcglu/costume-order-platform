@@ -60,6 +60,19 @@ export default buildConfig({
   i18n: {
     supportedLanguages: { tr },
     fallbackLanguage: 'tr',
+    // Payload'ın Türkçe çevirisinde yanlış/eksik kalanlar (arama kutusu "sırala" diyordu, "or"/"of" İngilizceydi)
+    translations: {
+      tr: {
+        general: {
+          searchBy: '{{label}} ile ara',
+          or: 'veya',
+          of: '/',
+        },
+        upload: {
+          dragAndDrop: 'dosyayı buraya sürükleyip bırakın',
+        },
+      },
+    },
   },
   // Admin menüsündeki sıra bu listedeki sırayı izler
   collections: [Orders, Products, Categories, AgeGroups, Pages, Media, Users],

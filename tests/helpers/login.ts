@@ -26,6 +26,7 @@ export async function login({
 
   await page.waitForURL(`${serverURL}/admin`)
 
-  const dashboardArtifact = page.locator('span[title="Dashboard"]')
+  // Admin Türkçe: panel ana sayfasının başlığı "Anasayfa"
+  const dashboardArtifact = page.locator('span[title="Anasayfa"]').first()
   await expect(dashboardArtifact).toBeVisible()
 }

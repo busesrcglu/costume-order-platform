@@ -48,6 +48,8 @@ Veritabanı şeması migration dosyalarıyla yönetilir (`src/migrations`). Bir 
 
 Yayına alma (VPS, Docker, SSL, yedekleme): [docs/yayin.md](docs/yayin.md)
 
+Panel kullanım kılavuzu (siteyi yönetecek kişi için): [docs/panel-kilavuzu.md](docs/panel-kilavuzu.md)
+
 ## Sık kullanılan komutlar
 
 | Komut | Ne yapar |
@@ -134,4 +136,4 @@ Yazı tipi Google Fonts'tan değil, `@fontsource-variable/nunito` paketinden gel
 - [x] **Gün 7** — Admin kolaylıkları: sipariş listesi, WhatsApp butonu, yazdırma, telefon numarası biçimlendirme
 - [x] **Gün 8** — Yasal sayfalar (taslak), dinamik footer, ETBİS alanı, sitemap/robots, favicon ve OG görseli, mobil Lighthouse ≥ 95, uçtan uca sipariş testi (Playwright)
 - [~] **Gün 9** — Yayın hazırlığı: Docker (standalone), Caddy (SSL), migration, yedekleme ve sunucu betikleri, `docs/yayin.md` (VPS gelince kurulacak)
-- [ ] **Gün 10** — Test + arkadaşa panel eğitimi
+- [~] **Gün 10** — Uçtan uca test siparişin admin'de görünmesine kadar uzatıldı, admin'deki Türkçe çeviri hataları düzeltildi, [panel kılavuzu](docs/panel-kilavuzu.md) ekran görüntüleriyle. Kalan: gerçek telefonda test, arkadaşa eğitim, ilk gerçek ürünler
