@@ -4,10 +4,10 @@
 import { z } from 'zod'
 
 import { formatPriceShort } from './format'
+import { MAX_LINE_QUANTITY, MAX_LINES } from './limits'
 import { normalizeTrMobile, TR_MOBILE_ERROR } from './phone'
 
-export const MAX_LINE_QUANTITY = 1000
-export const MAX_LINES = 100
+export { MAX_LINE_QUANTITY, MAX_LINES }
 
 const requiredText = (message: string, max = 200) => z.string().trim().min(1, message).max(max, 'Bu alan çok uzun')
 const optionalText = (max = 200) => z.string().trim().max(max, 'Bu alan çok uzun').optional().default('')

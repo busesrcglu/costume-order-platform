@@ -230,3 +230,45 @@ export async function getMinOrderTotal() {
   })
   return settings.minOrderTotal ?? 5000
 }
+
+/** Ürün detay sayfası. Pasif ürünler `overrideAccess: false` nedeniyle hiç gelmez (404). */
+export const getProductBySlug = cache(async (slug: string) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'products',
+    where: { slug: { equals: slug } },
+    limit: 1,
+    depth: 1,
+    overrideAccess: false,
+    populate: {
+      categories: { title: true, slug: true },
+      'age-groups': { label: true, order: true },
+    },
+  })
+  return res.docs[0] ?? null
+})
+
+/** Derlemede önceden üretilecek ürün sayfaları. */
+export async function getActiveProductSlugs() {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'products',
+    where: { isActive: { equals: true } },
+    pagination: false,
+    depth: 0,
+    overrideAccess: false,
+    select: { slug: true },
+  })
+  return res.docs.map((p) => p.slug).filter((s): s is string => Boolean(s))
+}
+
+/** Aynı kategorilerden, bu ürün hariç en yeni ürünler. */
+export async function getSimilarProducts(productId: number, categoryIds: number[], limit = 4) {
+  if (categoryIds.length === 0) return []
+  const res = await findProductCards(
+    { and: [{ categories: { in: categoryIds } }, { id: { not_equals: productId } }] },
+    '-createdAt',
+    limit,
+  )
+  return res.docs
+}
