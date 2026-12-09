@@ -1,7 +1,9 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, authenticated, authenticatedField } from '@/access'
+import { phoneAdmin } from '@/fields/phone'
 import { revalidateGlobalAfterChange } from '@/hooks/revalidateSite'
+import { toWhatsappNumber } from '@/lib/phone'
 
 // Arkadaşının kod yazmadan değiştirebileceği site bilgileri.
 export const SiteSettings: GlobalConfig = {
@@ -56,18 +58,21 @@ export const SiteSettings: GlobalConfig = {
               name: 'phone',
               label: 'Telefon',
               type: 'text',
-              admin: { placeholder: '0 (5xx) xxx xx xx' },
+              ...phoneAdmin('tr'),
+              admin: { ...phoneAdmin('tr').admin, placeholder: '0532 123 45 67' },
             },
             {
               name: 'whatsapp',
               label: 'WhatsApp numarası',
               type: 'text',
+              ...phoneAdmin('whatsapp'),
               admin: {
-                placeholder: '905xxxxxxxxx',
-                description: 'Ülke koduyla, boşluksuz ve + olmadan yaz (örn. 905321234567).',
+                ...phoneAdmin('whatsapp').admin,
+                placeholder: '0532 123 45 67',
+                description: 'Cep numarasını normal yazman yeterli (örn. 0532 123 45 67).',
               },
               validate: (value: string | null | undefined) =>
-                !value || /^90\d{10}$/.test(value) || '90 ile başlayan 12 haneli numara girmelisin (örn. 905321234567)',
+                !value || toWhatsappNumber(value) !== null || 'Geçerli bir cep telefonu numarası gir (örn. 0532 123 45 67)',
             },
             {
               name: 'email',

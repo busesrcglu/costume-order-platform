@@ -1,0 +1,272 @@
+// Admin paneline özel bileşenlerin stilleri (src/components/admin). Hepsi "ks-" önekli.
+// Renkler Payload'ın tema değişkenlerinden gelir; açık ve koyu temada çalışır.
+// Durum rozetleri kendi zeminiyle gelir (koyu yazı + açık zemin, iki temada da okunur).
+
+.ks-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.ks-nowrap {
+  white-space: nowrap;
+}
+
+.ks-muted {
+  color: var(--theme-elevation-400);
+}
+
+.ks-help {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--theme-elevation-500);
+}
+
+// --- Sipariş durumu -----------------------------------------------------------
+.ks-status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  color: #1f1b19;
+  background: #e5e7eb;
+}
+
+.ks-status--yeni {
+  background: #fbd5da;
+  color: #7a1426;
+}
+.ks-status--hazirlaniyor {
+  background: #fde9b0;
+  color: #5c4300;
+}
+.ks-status--kargoda {
+  background: #d4e4fb;
+  color: #17346e;
+}
+.ks-status--tamamlandi {
+  background: #cdeed8;
+  color: #12492a;
+}
+.ks-status--iptal {
+  background: #e5e7eb;
+  color: #374151;
+  text-decoration: line-through;
+}
+
+// --- Liste hücreleri ----------------------------------------------------------
+.ks-customer {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+
+  span {
+    font-size: 12px;
+    color: var(--theme-elevation-500);
+  }
+}
+
+.ks-check {
+  color: #1f7a45;
+  font-weight: 700;
+}
+
+.ks-cover {
+  display: block;
+  width: 40px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--theme-elevation-100);
+}
+
+// --- Durum filtresi (sipariş listesi üstü) --------------------------------------
+.ks-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.ks-filter__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--theme-text);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--theme-elevation-400);
+  }
+
+  &.is-active {
+    border-color: var(--theme-text);
+    background: var(--theme-text);
+    color: var(--theme-bg);
+
+    .ks-filter__count {
+      background: var(--theme-bg);
+      color: var(--theme-text);
+    }
+  }
+}
+
+.ks-filter__count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--theme-elevation-100);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ks-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+// --- Sipariş detayı: kalem tablosu ------------------------------------------------
+.ks-panel {
+  margin: 8px 0 24px;
+}
+
+.ks-panel__title {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.ks-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 6px;
+}
+
+.ks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  th,
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--theme-elevation-100);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--theme-elevation-50);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--theme-elevation-600);
+  }
+
+  tfoot th {
+    border-bottom: 0;
+    background: var(--theme-elevation-50);
+    font-weight: 700;
+  }
+
+  .ks-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// --- Sipariş detayı: iletişim butonları (yan sütun) ----------------------------------
+.ks-actions {
+  margin-bottom: 24px;
+  padding: 14px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 6px;
+}
+
+.ks-actions__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ks-actions__phone {
+  margin: 4px 0 10px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ks-actions__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ks-btn {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: var(--theme-elevation-800);
+  color: var(--theme-elevation-0);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.ks-btn--wa {
+  background: #1d7a48;
+  color: #fff;
+}
+
+.ks-btn--ghost {
+  border: 1px solid var(--theme-elevation-250);
+  background: transparent;
+  color: var(--theme-text);
+}
+
+// --- Sol menü: yeni sipariş rozeti --------------------------------------------------
+.ks-navnew {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--theme-elevation-50);
+  color: var(--theme-text);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--theme-elevation-100);
+  }
+}
+
+.ks-navnew__badge {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--theme-elevation-150);
+  font-size: 13px;
+  text-align: center;
+
+  &.has-new {
+    background: #a3596a;
+    color: #fff;
+  }
+}

@@ -62,3 +62,11 @@
     @apply text-rose underline underline-offset-2 hover:text-rose-dark;
   }
 }
+
+/* Yazdırma: A4, kenar boşlukları */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+}

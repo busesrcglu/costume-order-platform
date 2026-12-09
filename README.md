@@ -127,7 +127,7 @@ Yazı tipi Google Fonts'tan değil, `@fontsource-variable/nunito` paketinden gel
 - [x] **Gün 4** — Vitrin: ana sayfa, kategori sayfası (yaş filtresi, sıralama, sayfalama), arama, 404, anında önbellek yenileme
 - [x] **Gün 5** — Ürün detay: galeri, yaş × adet tablosu, sepete ekleme, JSON-LD, benzer ürünler
 - [x] **Gün 6** — Sepet + sipariş formu + teşekkür sayfası, header'da sepet rozeti
-- [ ] **Gün 7** — Admin kolaylıkları: sipariş listesi, WhatsApp butonu, yazdırma
+- [x] **Gün 7** — Admin kolaylıkları: sipariş listesi, WhatsApp butonu, yazdırma, telefon numarası biçimlendirme
 - [ ] **Gün 8** — Yasal sayfalar, SEO, mobil cilalama
 - [ ] **Gün 9** — Yayın: VPS, Docker, SSL, yedekleme
 - [ ] **Gün 10** — Test + arkadaşa panel eğitimi

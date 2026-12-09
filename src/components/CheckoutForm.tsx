@@ -10,6 +10,7 @@ import { useCart, useCartReady } from '@/lib/cart'
 import { cartTotals, groupCartItems, minimumProgress } from '@/lib/cartItems'
 import { cities } from '@/lib/cities'
 import { formatPrice } from '@/lib/format'
+import { formatTrPhone } from '@/lib/phone'
 import { legalLinks } from '@/lib/site'
 
 type Errors = Record<string, string>
@@ -190,6 +191,7 @@ export function CheckoutForm({ minOrderTotal }: { minOrderTotal: number }) {
             autoComplete="tel"
             placeholder="0532 123 45 67"
             hint="Siparişinizi teyit etmek için bu numarayı arayacağız."
+            format={formatTrPhone}
           />
           <Field
             name="email"
@@ -356,9 +358,11 @@ type FieldProps = {
   required?: boolean
   multiline?: boolean
   hint?: string
+  /** Yazarken değeri biçimler (örn. telefon: "0532 123 45 67") */
+  format?: (value: string) => string
 } & Pick<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'inputMode' | 'autoComplete' | 'placeholder'>
 
-function Field({ name, label, error, required, multiline, hint, ...rest }: FieldProps) {
+function Field({ name, label, error, required, multiline, hint, format, ...rest }: FieldProps) {
   const describedBy = [error ? `${name}-error` : null, hint ? `${name}-hint` : null].filter(Boolean).join(' ')
   const common = {
     id: name,
@@ -376,7 +380,19 @@ function Field({ name, label, error, required, multiline, hint, ...rest }: Field
       <Label htmlFor={name} required={required}>
         {label}
       </Label>
-      {multiline ? <textarea rows={3} {...common} /> : <input type={rest.type ?? 'text'} inputMode={rest.inputMode} {...common} />}
+      {multiline ? <textarea rows={3} {...common} /> : <input
+          type={rest.type ?? 'text'}
+          inputMode={rest.inputMode}
+          onChange={
+            format
+              ? (e) => {
+                  // Alan kontrolsüz (FormData ile okunuyor); biçimli değeri doğrudan yaz
+                  e.currentTarget.value = format(e.currentTarget.value)
+                }
+              : undefined
+          }
+          {...common}
+        />}
       {hint && !error && (
         <p id={`${name}-hint`} className="mt-1.5 text-[13px] text-muted">
           {hint}

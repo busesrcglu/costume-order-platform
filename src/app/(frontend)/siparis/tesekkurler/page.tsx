@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { getSiteSettings } from '@/lib/payload'
+import { formatTrPhone } from '@/lib/phone'
 
 export const metadata: Metadata = { title: 'Siparişiniz alındı', robots: { index: false, follow: false } }
 
@@ -34,7 +35,7 @@ export default async function ThankYouPage({ searchParams }: Props) {
         <p className="mt-6 text-[14px] text-muted">
           Sorunuz olursa:{' '}
           <a href={`tel:${settings.phone.replace(/[^\d+]/g, '')}`} className="font-semibold text-rose underline">
-            {settings.phone}
+            {formatTrPhone(settings.phone)}
           </a>
         </p>
       )}

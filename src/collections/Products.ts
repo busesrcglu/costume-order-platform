@@ -13,7 +13,7 @@ export const Products: CollectionConfig = {
   admin: {
     group: 'Ürünler',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'code', 'price', 'categories', 'isActive'],
+    defaultColumns: ['images', 'title', 'code', 'price', 'categories', 'isActive'],
     listSearchableFields: ['title', 'code'],
     description: 'Sitede satılan kostümler. Fiyat tüm yaş grupları için aynıdır.',
   },
@@ -59,6 +59,7 @@ export const Products: CollectionConfig = {
       required: true,
       minRows: 1,
       admin: {
+        components: { Cell: '/components/admin/Cells#CoverImageCell' },
         description:
           'İlk fotoğraf kapak olarak kullanılır; sürükleyerek sırayı değiştirebilirsin. Dikey (2:3) fotoğraflar en iyi sonucu verir.',
       },
@@ -72,7 +73,7 @@ export const Products: CollectionConfig = {
           type: 'number',
           required: true,
           min: 0,
-          admin: { width: '50%', step: 0.01 },
+          admin: { width: '50%', step: 0.01, components: { Cell: '/components/admin/Cells#PriceCell' } },
         },
         {
           name: 'productionTime',
@@ -130,6 +131,7 @@ export const Products: CollectionConfig = {
       index: true,
       admin: {
         position: 'sidebar',
+        components: { Cell: '/components/admin/Cells#ActiveCell' },
         description: 'İşareti kaldırırsan ürün siteden gizlenir ama silinmez.',
       },
     },

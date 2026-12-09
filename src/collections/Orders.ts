@@ -1,6 +1,7 @@
 import type { CollectionAfterChangeHook, CollectionConfig, FieldAccess } from 'payload'
 
 import { authenticated } from '@/access'
+import { phoneAdmin } from '@/fields/phone'
 import { normalizeTrMobile, TR_MOBILE_ERROR } from '@/lib/phone'
 
 export const ORDER_STATUSES = [
@@ -46,10 +47,13 @@ export const Orders: CollectionConfig = {
   admin: {
     group: 'Siparişler',
     useAsTitle: 'orderNo',
-    defaultColumns: ['orderNo', 'customer.institution', 'customer.name', 'itemCount', 'subtotal', 'status', 'createdAt'],
+    defaultColumns: ['orderNo', 'customerSummary', 'itemCount', 'subtotal', 'status', 'createdAt'],
     listSearchableFields: ['orderNo', 'customer.name', 'customer.institution', 'customer.phone'],
     description:
       'Siteden gelen sipariş talepleri. Müşteriyi arayıp ödemeyi aldıktan sonra durumu "Hazırlanıyor" yap.',
+    components: {
+      beforeListTable: ['/components/admin/OrderStatusFilter#OrderStatusFilter'],
+    },
   },
   defaultSort: '-createdAt',
   access: {
@@ -63,6 +67,31 @@ export const Orders: CollectionConfig = {
     afterChange: [assignOrderNo],
   },
   fields: [
+    {
+      // Yan sütunda: Ara, WhatsApp'tan yaz, atölye çıktısı
+      name: 'actions',
+      type: 'ui',
+      admin: {
+        position: 'sidebar',
+        components: { Field: '/components/admin/OrderActions#OrderActions' },
+      },
+    },
+    {
+      // Sadece listede görünen "Kurum / müşteri" kolonu (veritabanında saklanmaz)
+      name: 'customerSummary',
+      label: 'Kurum / müşteri',
+      type: 'text',
+      virtual: true,
+      hooks: {
+        afterRead: [({ siblingData }) => siblingData?.customer?.institution || siblingData?.customer?.name || ''],
+      },
+      admin: {
+        readOnly: true,
+        disableListFilter: true,
+        condition: () => false,
+        components: { Cell: '/components/admin/Cells#CustomerCell' },
+      },
+    },
     {
       name: 'orderNo',
       label: 'Sipariş no',
@@ -86,6 +115,7 @@ export const Orders: CollectionConfig = {
       options: [...ORDER_STATUSES],
       admin: {
         position: 'sidebar',
+        components: { Cell: '/components/admin/Cells#OrderStatusCell' },
         description: 'Yeni → Hazırlanıyor → Kargoda → Tamamlandı. Vazgeçilen siparişler için "İptal".',
       },
     },
@@ -103,7 +133,8 @@ export const Orders: CollectionConfig = {
               label: 'Cep telefonu',
               type: 'text',
               required: true,
-              admin: { width: '50%' },
+              ...phoneAdmin('tr'),
+              admin: { width: '50%', ...phoneAdmin('tr').admin },
               validate: (value: string | null | undefined) =>
                 (typeof value === 'string' && normalizeTrMobile(value) !== null) || TR_MOBILE_ERROR,
             },
@@ -133,6 +164,14 @@ export const Orders: CollectionConfig = {
       ],
     },
     {
+      // Kalemlerin okunaklı tablosu; ham liste aşağıda gizli
+      name: 'itemsTable',
+      type: 'ui',
+      admin: {
+        components: { Field: '/components/admin/OrderItemsTable#OrderItemsTable' },
+      },
+    },
+    {
       name: 'items',
       label: 'Sipariş kalemleri',
       type: 'array',
@@ -142,6 +181,8 @@ export const Orders: CollectionConfig = {
       labels: { singular: 'Kalem', plural: 'Kalemler' },
       admin: {
         readOnly: true,
+        // Yukarıdaki tablo (itemsTable) gösteriyor; ham liste kalabalık olduğu için gizli
+        hidden: true,
         description:
           'Sipariş anındaki ürün adı, kodu ve fiyatı burada saklanır. Ürün sonradan değişse de bu bilgiler değişmez.',
       },
@@ -183,7 +224,12 @@ export const Orders: CollectionConfig = {
           type: 'number',
           required: true,
           access: { update: neverUpdate },
-          admin: { readOnly: true, width: '50%', description: 'Kargo hariç.' },
+          admin: {
+            readOnly: true,
+            width: '50%',
+            description: 'Kargo hariç.',
+            components: { Cell: '/components/admin/Cells#PriceCell' },
+          },
         },
       ],
     },

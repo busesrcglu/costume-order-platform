@@ -137,6 +137,7 @@ export interface UserAuthOperations {
  */
 export interface Order {
   id: number;
+  customerSummary?: string | null;
   /**
    * Kendiliğinden verilir. Müşteriyle konuşurken bu numarayı kullan.
    */
@@ -492,6 +493,7 @@ export interface PayloadMigration {
  * via the `definition` "orders_select".
  */
 export interface OrdersSelect<T extends boolean = true> {
+  customerSummary?: T;
   orderNo?: T;
   status?: T;
   customer?:
@@ -718,7 +720,7 @@ export interface SiteSetting {
   orderNotificationEmail?: string | null;
   phone?: string | null;
   /**
-   * Ülke koduyla, boşluksuz ve + olmadan yaz (örn. 905321234567).
+   * Cep numarasını normal yazman yeterli (örn. 0532 123 45 67).
    */
   whatsapp?: string | null;
   email?: string | null;

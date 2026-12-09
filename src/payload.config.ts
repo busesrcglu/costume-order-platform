@@ -49,6 +49,10 @@ export default buildConfig({
     dateFormat: 'dd.MM.yyyy HH:mm',
     // Gravatar yerine yerel ikon: yöneticilerin e-postası dış servise gitmesin
     avatar: 'default',
+    components: {
+      // Sol menünün üstünde "Yeni siparişler" rozeti
+      beforeNavLinks: ['/components/admin/NewOrdersNavLink#NewOrdersNavLink'],
+    },
   },
   // Admin paneli yalnızca Türkçe
   i18n: {
