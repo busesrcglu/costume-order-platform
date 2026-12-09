@@ -1,0 +1,74 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { tr } from '@payloadcms/translations/languages/tr'
+import path from 'path'
+import { buildConfig } from 'payload'
+import { fileURLToPath } from 'url'
+import sharp from 'sharp'
+
+import { AgeGroups } from './collections/AgeGroups'
+import { Categories } from './collections/Categories'
+import { Media } from './collections/Media'
+import { Orders } from './collections/Orders'
+import { Products } from './collections/Products'
+import { Users } from './collections/Users'
+import { SiteSettings } from './globals/SiteSettings'
+import { site } from './lib/site'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+// SMTP tanımlıysa e-postalar gerçekten gönderilir; değilse Payload e-postayı konsola yazar.
+// Not: SMTP olmadan nodemailerAdapter() çağrılmamalı, yoksa yurt dışındaki bir test
+// servisine (ethereal.email) hesap açmaya çalışır.
+const smtpPort = Number(process.env.SMTP_PORT || 587)
+const email = process.env.SMTP_HOST
+  ? nodemailerAdapter({
+      defaultFromAddress: process.env.SMTP_FROM || process.env.SMTP_USER || '',
+      defaultFromName: site.name,
+      transportOptions: {
+        host: process.env.SMTP_HOST,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+      },
+    })
+  : undefined
+
+export default buildConfig({
+  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
+  admin: {
+    user: Users.slug,
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+    meta: {
+      titleSuffix: ` · ${site.name} Yönetim`,
+    },
+    dateFormat: 'dd.MM.yyyy HH:mm',
+    // Gravatar yerine yerel ikon: yöneticilerin e-postası dış servise gitmesin
+    avatar: 'default',
+  },
+  // Admin paneli yalnızca Türkçe
+  i18n: {
+    supportedLanguages: { tr },
+    fallbackLanguage: 'tr',
+  },
+  // Admin menüsündeki sıra bu listedeki sırayı izler
+  collections: [Orders, Products, Categories, AgeGroups, Media, Users],
+  globals: [SiteSettings],
+  email,
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  db: postgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URL || '',
+    },
+  }),
+  sharp,
+  plugins: [],
+})

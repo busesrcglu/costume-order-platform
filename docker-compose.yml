@@ -1,0 +1,22 @@
+# Yerel geliştirme için sadece PostgreSQL.
+# Uygulamayı kendi bilgisayarında `pnpm dev` ile çalıştırıyoruz.
+#
+#   docker compose up -d     -> veritabanını başlatır
+#   docker compose down      -> durdurur (veriler silinmez)
+#   docker compose down -v   -> durdurur ve TÜM veriyi siler
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kostum
+      POSTGRES_PASSWORD: kostum
+      POSTGRES_DB: kostum
+    ports:
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

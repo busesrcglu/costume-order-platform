@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+/*
+  Tasarım tokenları
+  -----------------
+  Referans: sade beyaz zemin, tek bir yumuşak vurgu rengi (gül kurusu),
+  yuvarlak hatlı Nunito yazı tipi, dikey (2:3) ürün fotoğrafları.
+  Renkleri değiştirmek için sadece bu bloğu düzenlemek yeterli.
+
+  Kontrast notu: yazı renkleri beyaz zeminde WCAG AA (4.5:1) sınırını geçiyor.
+  `rose` üzerine beyaz yazı da AA'yı geçiyor; `blush` sadece koyu yazıyla kullanılmalı.
+*/
+@theme {
+  --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1f1b19; /* ana yazı rengi */
+  --color-muted: #6b6460; /* ikincil yazılar */
+  --color-line: #e8e2dc; /* çizgiler, kenarlıklar */
+  --color-pearl: #f8f5f1; /* inci tonu: görsel arka planları, yumuşak yüzeyler */
+  --color-blush: #f4e4e6; /* açık pembe: duyuru şeridi, rozetler */
+  --color-rose: #a3596a; /* vurgu: butonlar, linkler, logo */
+  --color-rose-dark: #87475a; /* vurgu hover */
+
+  --container-site: 1440px; /* max-w-site */
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-rose;
+  }
+}
