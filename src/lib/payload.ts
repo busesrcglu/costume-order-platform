@@ -2,6 +2,10 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
+import type { Where } from 'payload'
+
+import { PAGE_SIZE } from '@/lib/catalog'
+import { slugify } from '@/lib/slugify'
 import type { Media } from '@/payload-types'
 
 // Sitenin (frontend) veritabanı okumaları burada toplanıyor.
@@ -29,29 +33,127 @@ export const getMenuCategories = cache(async () => {
   return res.docs
 })
 
-export const getFeaturedProducts = cache(async (limit = 8) => {
+// Ürün kartı için gereken alanlar. Liste sayfalarında ürünün tamamını (açıklama vb.) çekmeyelim.
+const cardSelect = { title: true, slug: true, price: true, images: true, ages: true } as const
+const cardPopulate = { 'age-groups': { label: true, order: true } } as const
+
+async function findProductCards(where: Where, sort: string, limit: number, page = 1) {
   const payload = await getPayloadClient()
-  const featured = await payload.find({
+  return payload.find({
     collection: 'products',
-    where: { and: [{ isActive: { equals: true } }, { featured: { equals: true } }] },
-    sort: '-updatedAt',
+    where: { and: [{ isActive: { equals: true } }, where] },
+    sort,
     limit,
+    page,
     depth: 1,
     overrideAccess: false,
+    select: cardSelect,
+    populate: cardPopulate,
   })
+}
+
+export type ProductCardDoc = Awaited<ReturnType<typeof findProductCards>>['docs'][number]
+
+export const getFeaturedProducts = cache(async (limit = 8) => {
+  const featured = await findProductCards({ featured: { equals: true } }, '-updatedAt', limit)
   if (featured.docs.length > 0) return featured.docs
 
   // Öne çıkan ürün seçilmemişse en yenileri göster
-  const latest = await payload.find({
-    collection: 'products',
-    where: { isActive: { equals: true } },
-    sort: '-createdAt',
-    limit,
-    depth: 1,
-    overrideAccess: false,
-  })
+  const latest = await findProductCards({}, '-createdAt', limit)
   return latest.docs
 })
+
+/** Ana sayfadaki kategori kutuları: menüdeki kategoriler, kapak görseliyle. */
+export const getHomeCategories = cache(async () => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'categories',
+    where: { showInMenu: { equals: true } },
+    sort: 'order',
+    limit: 20,
+    depth: 1,
+    overrideAccess: false,
+    select: { title: true, slug: true, image: true },
+  })
+  return res.docs
+})
+
+export const getCategoryBySlug = cache(async (slug: string) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'categories',
+    where: { slug: { equals: slug } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: false,
+  })
+  return res.docs[0] ?? null
+})
+
+export const getAgeGroups = cache(async () => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'age-groups',
+    sort: 'order',
+    pagination: false,
+    depth: 0,
+    overrideAccess: false,
+    select: { label: true, order: true },
+  })
+  return res.docs
+})
+
+/**
+ * Kategoride en az bir üründe bulunan yaş grupları.
+ * Filtrede hiç sonuç vermeyecek yaşları göstermemek için.
+ */
+export const getCategoryAgeGroups = cache(async (categoryId: number) => {
+  const payload = await getPayloadClient()
+  const [products, ageGroups] = await Promise.all([
+    payload.find({
+      collection: 'products',
+      where: { and: [{ isActive: { equals: true } }, { categories: { in: [categoryId] } }] },
+      pagination: false,
+      depth: 0,
+      overrideAccess: false,
+      select: { ages: true },
+    }),
+    getAgeGroups(),
+  ])
+  const used = new Set(
+    products.docs.flatMap((p) => (p.ages ?? []).map((a) => (typeof a === 'number' ? a : a.id))),
+  )
+  return ageGroups.filter((a) => used.has(a.id))
+})
+
+export async function getCategoryProducts(opts: {
+  categoryId: number
+  ageIds: number[]
+  sort: string
+  page: number
+}) {
+  const where: Where = { categories: { in: [opts.categoryId] } }
+  const filtered: Where = opts.ageIds.length
+    ? { and: [where, { ages: { in: opts.ageIds } }] }
+    : where
+  return findProductCards(filtered, opts.sort, PAGE_SIZE, opts.page)
+}
+
+/**
+ * Ürün adında (her kelime geçmeli) veya ürün kodunda arama.
+ *
+ * Türkçe için iki ek önlem:
+ * - Veritabanı büyük "I" harfini "ı" değil "i" yapıyor; aramayı Türkçe kurala göre küçültüp
+ *   gönderiyoruz ("KIRMIZI" -> "kırmızı").
+ * - Telefonda Türkçe karaktersiz yazılanı ("kirmizi") bulmak için slug'da da arıyoruz; slug zaten
+ *   karaktersiz ve küçük harf ("kirmizi-tutu-etekli-...").
+ */
+export async function searchProducts(q: string, page: number) {
+  const or: Where[] = [{ title: { like: q.toLocaleLowerCase('tr-TR') } }, { code: { like: q } }]
+  const slugWords = slugify(q).replace(/-/g, ' ')
+  if (slugWords) or.push({ slug: { like: slugWords } })
+  return findProductCards({ or }, '-createdAt', PAGE_SIZE, page)
+}
 
 type ImageSize = 'thumbnail' | 'card' | 'large'
 
@@ -121,6 +223,10 @@ export async function getOrderPricingData(productIds: number[], ageGroupIds: num
 /** Minimum tutar sipariş anında güncel olmalı; bu yüzden önbelleksiz okunur. */
 export async function getMinOrderTotal() {
   const payload = await getPayloadClient()
-  const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: false })
+  const settings = await payload.findGlobal({
+    slug: 'site-settings',
+    depth: 0,
+    overrideAccess: false,
+  })
   return settings.minOrderTotal ?? 5000
 }

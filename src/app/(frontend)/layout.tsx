@@ -8,11 +8,14 @@ import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { site } from '@/lib/site'
 
-// Sayfalar en geç 60 saniyede bir yenilenir (admin'deki değişiklikler siteye yansır).
-// Gün 4'te bunu "kaydedince anında yenile" şeklinde iyileştireceğiz.
-export const revalidate = 60
+// Sayfalar önbellekten sunulur; admin'de kayıt yapılınca src/hooks/revalidateSite.ts
+// bütün siteyi anında yeniler. Bu yüzden burada süreli yenileme (revalidate) yok.
 
 export const metadata: Metadata = {
+  // canonical ve OG adresleri bu adrese göre tam URL'e çevrilir
+  metadataBase: process.env.NEXT_PUBLIC_SERVER_URL
+    ? new URL(process.env.NEXT_PUBLIC_SERVER_URL)
+    : undefined,
   title: {
     default: `${site.name} | ${site.tagline}`,
     template: `%s | ${site.name}`,

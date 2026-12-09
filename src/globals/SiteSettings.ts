@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, authenticated, authenticatedField } from '@/access'
+import { revalidateGlobalAfterChange } from '@/hooks/revalidateSite'
 
 // Arkadaşının kod yazmadan değiştirebileceği site bilgileri.
 export const SiteSettings: GlobalConfig = {
@@ -12,6 +13,9 @@ export const SiteSettings: GlobalConfig = {
   access: {
     read: anyone,
     update: authenticated,
+  },
+  hooks: {
+    afterChange: [revalidateGlobalAfterChange],
   },
   fields: [
     {

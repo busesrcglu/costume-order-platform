@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { activeOrAuthenticated, authenticated } from '@/access'
 import { slugField } from '@/fields/slug'
+import { revalidateHooks } from '@/hooks/revalidateSite'
 
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -23,6 +24,7 @@ export const Products: CollectionConfig = {
     update: authenticated,
     delete: authenticated,
   },
+  hooks: revalidateHooks,
   fields: [
     {
       type: 'row',

@@ -64,7 +64,7 @@ export async function Header() {
 
         {/* Sağ: arama ve sepet */}
         <div className="flex items-center justify-end gap-1">
-          <Link href="#" aria-label="Ara" className="flex size-10 items-center justify-center rounded-full hover:bg-pearl">
+          <Link href="/ara" aria-label="Ürün ara" className="flex size-10 items-center justify-center rounded-full hover:bg-pearl">
             <SearchIcon />
           </Link>
           <Link

@@ -13,6 +13,8 @@ import sharp from 'sharp'
 
 const reset = process.env.SEED_RESET === '1'
 const payload = await getPayload({ config })
+// Seed Next dışında çalışır; admin hook'larındaki önbellek yenilemesini kapat
+const context = { disableRevalidate: true }
 
 const existing = await payload.count({ collection: 'products' })
 if (existing.totalDocs > 0 && !reset) {
@@ -22,14 +24,15 @@ if (existing.totalDocs > 0 && !reset) {
 
 if (reset) {
   payload.logger.info('Mevcut ürünler, kategoriler, yaş grupları ve örnek görseller siliniyor...')
-  await payload.delete({ collection: 'products', where: { id: { exists: true } } })
-  await payload.delete({ collection: 'categories', where: { id: { exists: true } } })
-  await payload.delete({ collection: 'age-groups', where: { id: { exists: true } } })
-  await payload.delete({ collection: 'media', where: { filename: { like: 'ornek-' } } })
+  await payload.delete({ context, collection: 'products', where: { id: { exists: true } } })
+  await payload.delete({ context, collection: 'categories', where: { id: { exists: true } } })
+  await payload.delete({ context, collection: 'age-groups', where: { id: { exists: true } } })
+  await payload.delete({ context, collection: 'media', where: { filename: { like: 'ornek-' } } })
 }
 
 // --- Site ayarları -----------------------------------------------------------
 await payload.updateGlobal({
+  context,
   slug: 'site-settings',
   data: {
     minOrderTotal: 5000,
@@ -42,7 +45,7 @@ await payload.updateGlobal({
 const ageLabels = ['2-3', '3-4', '4-5', '5-6', '6-7', '7-8', '8-9', '9-10', '10-11', '11-12']
 const ages: Record<string, number> = {}
 for (const [i, label] of ageLabels.entries()) {
-  const doc = await payload.create({ collection: 'age-groups', data: { label: `${label} Yaş`, order: i + 1 } })
+  const doc = await payload.create({ context, collection: 'age-groups', data: { label: `${label} Yaş`, order: i + 1 } })
   ages[label] = doc.id
 }
 const ageRange = (from: string, to: string) => {
@@ -55,7 +58,7 @@ const ageRange = (from: string, to: string) => {
 const categoryTitles = ['23 Nisan', 'Milli Bayramlar', 'Meslekler', 'Hayvanlar', 'Masal Kahramanları', 'Halk Oyunları']
 const categories: Record<string, number> = {}
 for (const [i, title] of categoryTitles.entries()) {
-  const doc = await payload.create({ collection: 'categories', data: { title, order: i + 1, showInMenu: true } })
+  const doc = await payload.create({ context, collection: 'categories', data: { title, order: i + 1, showInMenu: true } })
   categories[title] = doc.id
 }
 
@@ -78,6 +81,7 @@ async function placeholderImage(name: string, label: string, color: string) {
   </svg>`
   const data = await sharp(Buffer.from(svg)).png().toBuffer()
   return payload.create({
+    context,
     collection: 'media',
     data: { alt: `${label} (örnek görsel)` },
     file: { data, mimetype: 'image/png', name: `ornek-${name}.png`, size: data.length },
@@ -171,6 +175,7 @@ const products = [
 for (const p of products) {
   const image = await placeholderImage(p.code.toLowerCase(), p.title, p.color)
   await payload.create({
+    context,
     collection: 'products',
     data: {
       title: p.title,

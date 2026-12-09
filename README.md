@@ -124,7 +124,7 @@ Yazı tipi Google Fonts'tan değil, `@fontsource-variable/nunito` paketinden gel
 - [x] **Gün 1** — Kurulum, Türkçe admin, tasarım temeli (renkler, font, header, footer, ürün kartı)
 - [x] **Gün 2** — Veri modeli: kategoriler, ürünler, yaş grupları, Site Ayarları, örnek veri; menü ve ana sayfa veritabanından
 - [x] **Gün 3** — Sipariş modeli + sipariş oluşturma (fiyat kontrolü, 5.000 TL alt sınırı, spam koruması, e-posta)
-- [ ] **Gün 4** — Vitrin: ana sayfa, kategori sayfası, dinamik menü
+- [x] **Gün 4** — Vitrin: ana sayfa, kategori sayfası (yaş filtresi, sıralama, sayfalama), arama, 404, anında önbellek yenileme
 - [ ] **Gün 5** — Ürün detay: galeri, yaş × adet tablosu
 - [ ] **Gün 6** — Sepet + sipariş formu + teşekkür sayfası
 - [ ] **Gün 7** — Admin kolaylıkları: sipariş listesi, WhatsApp butonu, yazdırma

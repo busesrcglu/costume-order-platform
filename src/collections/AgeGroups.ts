@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '@/access'
+import { revalidateHooks } from '@/hooks/revalidateSite'
 
 // Yaş grupları ayrı bir liste olarak tutuluyor; böylece her üründe aynı yazımla
 // seçilir ("3-4 Yaş" / "3-4 yaş" / "3 - 4" karmaşası olmaz) ve sitede yaşa göre
@@ -24,6 +25,7 @@ export const AgeGroups: CollectionConfig = {
     update: authenticated,
     delete: authenticated,
   },
+  hooks: revalidateHooks,
   fields: [
     {
       name: 'label',

@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '@/access'
 import { slugField } from '@/fields/slug'
+import { revalidateHooks } from '@/hooks/revalidateSite'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -22,6 +23,7 @@ export const Categories: CollectionConfig = {
     update: authenticated,
     delete: authenticated,
   },
+  hooks: revalidateHooks,
   fields: [
     {
       name: 'title',

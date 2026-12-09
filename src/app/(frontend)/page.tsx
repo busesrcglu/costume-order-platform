@@ -1,33 +1,61 @@
-import { ProductCard } from '@/components/ProductCard'
-import { ageSummary } from '@/lib/ages'
-import { getFeaturedProducts, imageOf } from '@/lib/payload'
+import { CategoryTiles } from '@/components/CategoryTiles'
+import { HowToOrder } from '@/components/HowToOrder'
+import { ProductGrid } from '@/components/ProductGrid'
+import { getFeaturedProducts, getHomeCategories, getSiteSettings } from '@/lib/payload'
+import { site } from '@/lib/site'
 
-// GEÇİCİ ana sayfa: öne çıkan ürünleri veritabanından listeler.
-// Gün 4'te kategori kutuları ve tanıtım alanlarıyla gerçek ana sayfaya dönüşecek.
+// Ana sayfa: kategori kutuları, öne çıkan ürünler ve "Nasıl sipariş verilir" şeridi.
+// İçerik admin'den gelir; kayıt yapılınca sayfa anında yenilenir (src/hooks/revalidateSite.ts).
 export default async function HomePage() {
-  const products = await getFeaturedProducts(8)
+  const [categories, products, settings] = await Promise.all([
+    getHomeCategories(),
+    getFeaturedProducts(8),
+    getSiteSettings(),
+  ])
 
   return (
-    <div className="mx-auto max-w-site px-4 lg:px-10">
-      <h1 className="mt-10 text-center text-[28px] font-normal lg:text-[30px]">Öne Çıkan Kostümler</h1>
+    <>
+      <div className="mx-auto max-w-site px-4 lg:px-10">
+        <header className="mt-10 text-center lg:mt-14">
+          <h1 className="text-[28px] font-normal lg:text-[30px]">{site.tagline}</h1>
+          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
+            Okul ve kreş gösterileri için siparişe özel dikilen kostümler. Toplu siparişte her yaş
+            için ayrı adet.
+          </p>
+        </header>
 
-      {products.length === 0 ? (
-        <p className="mt-10 text-center text-muted">Henüz ürün eklenmedi.</p>
-      ) : (
-        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-7">
-          {products.map((p) => (
-            <li key={p.id}>
-              <ProductCard
-                title={p.title}
-                price={p.price}
-                ageText={ageSummary(p.ages)}
-                href={`/urun/${p.slug}`}
-                image={imageOf(p.images?.[0], 'card')}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+        {categories.length > 0 && (
+          <section aria-labelledby="kategoriler" className="mt-10 lg:mt-12">
+            <h2 id="kategoriler" className="sr-only">
+              Kategoriler
+            </h2>
+            <CategoryTiles categories={categories} />
+          </section>
+        )}
+      </div>
+
+      <div className="mt-16 lg:mt-20">
+        <HowToOrder
+          minOrderTotal={settings.minOrderTotal}
+          productionTime={settings.defaultProductionTime}
+        />
+      </div>
+
+      <section
+        aria-labelledby="one-cikanlar"
+        className="mx-auto mt-16 max-w-site px-4 lg:mt-20 lg:px-10"
+      >
+        <h2 id="one-cikanlar" className="text-center text-[22px] font-normal lg:text-[24px]">
+          Öne Çıkan Kostümler
+        </h2>
+        <div className="mt-10">
+          {products.length === 0 ? (
+            <p className="text-center text-muted">Henüz ürün eklenmedi.</p>
+          ) : (
+            <ProductGrid products={products} />
+          )}
+        </div>
+      </section>
+    </>
   )
 }
