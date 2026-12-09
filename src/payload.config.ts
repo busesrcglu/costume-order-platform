@@ -16,6 +16,7 @@ import { Products } from './collections/Products'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { site } from './lib/site'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -73,6 +74,12 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
+    // Şema değişiklikleri sadece migration ile (src/migrations). Koleksiyon değiştirince:
+    //   pnpm payload migrate:create <kisa-ad>   -> dosyayı oluşturur (commit'le)
+    //   pnpm payload migrate                    -> yerel veritabanına uygular
+    push: false,
+    // Yayında sunucu açılırken bekleyen migration'ları kendiliğinden uygular
+    prodMigrations: migrations,
   }),
   sharp,
   plugins: [],

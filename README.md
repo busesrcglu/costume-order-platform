@@ -37,12 +37,16 @@ pnpm dev
 Örnek verilerle (8 ürün, 6 kategori, yaş grupları) başlamak için, `pnpm dev` açıkken başka bir terminalde:
 
 ```bash
-pnpm seed          # veritabanı boşsa örnek verileri ekler
-pnpm seed:reset    # örnek verileri silip baştan ekler (gerçek ürün girildikten sonra KULLANMA)
+pnpm payload migrate   # boş veritabanında tabloları oluşturur (ilk kurulumda bir kez)
+pnpm seed              # veritabanı boşsa örnek verileri ekler
+pnpm seed:pages        # taslak sabit sayfaları ekler (var olana dokunmaz)
+pnpm seed:reset        # örnek verileri silip baştan ekler (gerçek ürün girildikten sonra KULLANMA)
 ```
 
-Veritabanı tabloları geliştirme modunda otomatik oluşturulur (Payload `push` modu).
-Yayına çıkarken (Gün 9) bunları migration dosyalarına çevireceğiz.
+Veritabanı şeması migration dosyalarıyla yönetilir (`src/migrations`). Bir koleksiyonu değiştirince
+`pnpm payload migrate:create <kisa-ad>` ve `pnpm payload migrate` çalıştır, oluşan dosyayı commit'le.
+
+Yayına alma (VPS, Docker, SSL, yedekleme): [docs/yayin.md](docs/yayin.md)
 
 ## Sık kullanılan komutlar
 
@@ -129,5 +133,5 @@ Yazı tipi Google Fonts'tan değil, `@fontsource-variable/nunito` paketinden gel
 - [x] **Gün 6** — Sepet + sipariş formu + teşekkür sayfası, header'da sepet rozeti
 - [x] **Gün 7** — Admin kolaylıkları: sipariş listesi, WhatsApp butonu, yazdırma, telefon numarası biçimlendirme
 - [x] **Gün 8** — Yasal sayfalar (taslak), dinamik footer, ETBİS alanı, sitemap/robots, favicon ve OG görseli, mobil Lighthouse ≥ 95, uçtan uca sipariş testi (Playwright)
-- [ ] **Gün 9** — Yayın: VPS, Docker, SSL, yedekleme
+- [~] **Gün 9** — Yayın hazırlığı: Docker (standalone), Caddy (SSL), migration, yedekleme ve sunucu betikleri, `docs/yayin.md` (VPS gelince kurulacak)
 - [ ] **Gün 10** — Test + arkadaşa panel eğitimi

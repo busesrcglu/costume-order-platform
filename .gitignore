@@ -48,3 +48,7 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Yayın: sunucudaki gizli ortam değişkenleri ve yedekler git'e girmez
+.env.production
+backups/

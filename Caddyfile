@@ -1,0 +1,29 @@
+# Caddy: HTTPS sertifikasını Let's Encrypt'ten kendisi alır ve yeniler.
+# DOMAIN değeri .env.production'dan gelir (örn. incisahne.com.tr).
+#
+# Not: Caddy, dışarıdan gelen X-Forwarded-For başlığını güvenmediği istemcilerden kabul etmez ve
+# gerçek IP'yi kendisi yazar. Sipariş formundaki IP sınırı (src/lib/spam.ts) buna dayanıyor.
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Admin'den fotoğraf yükleme için
+	request_body {
+		max_size 25MB
+	}
+
+	reverse_proxy app:3000
+}
+
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

@@ -28,6 +28,8 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
+    // Yüklenen dosyaların klasörü. Yayında Docker volume'u (MEDIA_DIR=/app/media), yerelde proje kökündeki media/
+    staticDir: process.env.MEDIA_DIR || 'media',
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
     // Orijinal görsel en fazla 2000px genişliğe küçültülüp WebP'ye çevrilir
     resizeOptions: { width: 2000, withoutEnlargement: true },
