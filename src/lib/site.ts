@@ -7,11 +7,3 @@ export const site = {
   name: 'İnci Sahne', // GEÇİCİ — marka adı kesinleşince değiştir
   tagline: 'Çocuklar için gösteri kostümleri',
 } as const
-
-// Yasal metinlerin adresleri. Sayfalar Gün 8'de (Pages koleksiyonu) oluşturulacak;
-// sipariş formundaki onay kutuları ve footer bu adresleri kullanır.
-export const legalLinks = {
-  preInfo: { label: 'Ön Bilgilendirme Formu', href: '/on-bilgilendirme-formu' },
-  contract: { label: 'Mesafeli Satış Sözleşmesi', href: '/mesafeli-satis-sozlesmesi' },
-  kvkk: { label: 'KVKK Aydınlatma Metni', href: '/kvkk-aydinlatma-metni' },
-} as const

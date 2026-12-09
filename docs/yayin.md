@@ -21,7 +21,7 @@ Site tek bir Türkiye lokasyonlu VPS'te Docker ile çalışır: **site (Next.js 
 - [ ] **SMTP** bilgileri (sipariş bildirim e-postası için). Alan adının e-posta hizmeti en temizi.
 - [ ] **Yedek için sunucu dışı yer** (KVKK: Türkiye'de). Örn. aynı sağlayıcıda küçük bir depolama sunucusu.
 - [ ] **Telefon bildirimi kararı** (SMS / ücretli WhatsApp / sadece e-posta). Şimdilik sadece e-posta.
-- [ ] **Yasal metinler** avukattan (sayfalar şu an TASLAK).
+- [ ] **Sayfa metinleri:** Hakkımızda ve SSS'teki [köşeli parantez] yerleri doldurulacak.
 
 ## 1. Sunucunun ilk kurulumu (bir kez)
 
@@ -58,7 +58,7 @@ siteyi derler (derleme veritabanını okur) → siteyi ve Caddy'yi başlatır.
 
 1. **Hemen** `https://alanadi.com.tr/admin` adresine git ve ilk yönetici hesabını oluştur.
    Payload, hiç kullanıcı yokken bu sayfayı herkese açık gösterir; bu yüzden beklemeden yap.
-2. Taslak sayfaları ekle (Hakkımızda, yasal metinler…). Sipariş formundaki onay linkleri bunlara bağlı:
+2. Taslak sayfaları ekle (Hakkımızda, İletişim, Sipariş nasıl verilir, SSS):
    ```bash
    docker compose -f docker-compose.prod.yml run --rm migrate pnpm seed:pages
    ```

@@ -261,39 +261,6 @@ export const Orders: CollectionConfig = {
       ],
     },
     {
-      name: 'consents',
-      label: 'Müşteri onayları',
-      type: 'group',
-      access: { update: neverUpdate },
-      admin: {
-        readOnly: true,
-        description: 'Müşterinin sözleşmeleri onayladığı zamanlar.',
-      },
-      fields: [
-        {
-          name: 'preInfoAcceptedAt',
-          label: 'Ön bilgilendirme formu',
-          type: 'date',
-          required: true,
-          admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy HH:mm' } },
-        },
-        {
-          name: 'contractAcceptedAt',
-          label: 'Mesafeli satış sözleşmesi',
-          type: 'date',
-          required: true,
-          admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy HH:mm' } },
-        },
-        {
-          name: 'kvkkAcceptedAt',
-          label: 'KVKK aydınlatma metni',
-          type: 'date',
-          required: true,
-          admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy HH:mm' } },
-        },
-      ],
-    },
-    {
       name: 'adminNote',
       label: 'İç not',
       type: 'textarea',

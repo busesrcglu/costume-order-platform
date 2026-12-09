@@ -22,7 +22,7 @@ Giriş yapınca ana ekranda üç bölüm görürsünüz:
 |---|---|
 | **Siparişler** | Siteden gelen sipariş talepleri |
 | **Ürünler** | Ürünler, kategoriler, yaş grupları, görseller |
-| **Ayarlar** | Sayfalar (Hakkımızda, yasal metinler…), yöneticiler, site ayarları |
+| **Ayarlar** | Sayfalar (Hakkımızda, SSS…), yöneticiler, site ayarları |
 
 Sol üstteki **☰** düğmesi menüyü açar. Menünün en üstündeki **"Yeni siparişler"** kutusu, henüz
 ilgilenmediğiniz sipariş sayısını gösterir; tıklayınca doğrudan o siparişler açılır.
@@ -165,13 +165,12 @@ gerekirse buradan ekleyin. **Sıra** alanı, yaşların ürün sayfasındaki sı
 
 ## 6. Sayfalar
 
-**Ayarlar › Sayfalar**: Hakkımızda, İletişim, Sipariş nasıl verilir, yasal metinler (KVKK, mesafeli
-satış sözleşmesi, iade koşulları…). Metni değiştirip **Kaydet**'e basmanız yeterli.
+**Ayarlar › Sayfalar**: Hakkımızda, İletişim, Sipariş nasıl verilir, Sıkça Sorulan Sorular.
+Metni değiştirip **Kaydet**'e basmanız yeterli. Yeni bir sayfa da ekleyebilirsiniz.
 
 - **Footer'daki yeri:** sayfanın sitenin altındaki hangi başlık altında görüneceği.
-- Yasal metinlerin **URL adını değiştirmeyin**; sipariş formundaki onay kutuları bu sayfalara bağlıdır.
-- Yasal metinler şu an taslaktır. Avukatın onayladığı metinleri buraya yapıştırın ve en üstteki
-  "TASLAK" uyarısını silin.
+- Bazı sayfalar taslaktır: [köşeli parantez] içindeki yerleri doldurun ve en üstteki "TASLAK"
+  satırını silin.
 
 ---
 

@@ -58,7 +58,6 @@ export async function placeOrder(input: unknown, ip: string): Promise<CreateOrde
     const pricing = priceOrder({ items: data.items, products, ageGroups, minOrderTotal })
     if (!pricing.ok) return pricing
 
-    const now = new Date().toISOString()
     const order = await payload.create({
       collection: 'orders',
       // REST'ten sipariş açmak kapalı; burada sunucu kendisi açıyor
@@ -72,11 +71,6 @@ export async function placeOrder(input: unknown, ip: string): Promise<CreateOrde
         items: pricing.lines,
         itemCount: pricing.itemCount,
         subtotal: pricing.subtotal,
-        consents: {
-          preInfoAcceptedAt: now,
-          contractAcceptedAt: now,
-          kvkkAcceptedAt: now,
-        },
       },
     })
 

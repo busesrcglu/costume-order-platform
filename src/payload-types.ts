@@ -188,14 +188,6 @@ export interface Order {
     trackingNo?: string | null;
   };
   /**
-   * Müşterinin sözleşmeleri onayladığı zamanlar.
-   */
-  consents: {
-    preInfoAcceptedAt: string;
-    contractAcceptedAt: string;
-    kvkkAcceptedAt: string;
-  };
-  /**
    * Sadece yöneticiler görür; müşteriye gitmez. Örn: "Kaparo alındı, 12 Mayıs teslim".
    */
   adminNote?: string | null;
@@ -374,7 +366,7 @@ export interface Category {
   createdAt: string;
 }
 /**
- * Hakkımızda, SSS ve yasal metinler. Yasal sayfaların URL adını değiştirme: sipariş formundaki onay kutuları bu adreslere bağlı.
+ * Hakkımızda, İletişim, SSS gibi sabit sayfalar. Footer'daki yerini ve sırasını buradan seçebilirsin.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
@@ -408,7 +400,7 @@ export interface Page {
   /**
    * Sayfanın linki sitenin en altında hangi sütunda dursun?
    */
-  footerGroup: 'kurumsal' | 'siparis' | 'yasal' | 'yok';
+  footerGroup: 'kurumsal' | 'siparis' | 'yok';
   /**
    * Küçük sayı önce gelir.
    */
@@ -577,13 +569,6 @@ export interface OrdersSelect<T extends boolean = true> {
     | {
         carrier?: T;
         trackingNo?: T;
-      };
-  consents?:
-    | T
-    | {
-        preInfoAcceptedAt?: T;
-        contractAcceptedAt?: T;
-        kvkkAcceptedAt?: T;
       };
   adminNote?: T;
   updatedAt?: T;

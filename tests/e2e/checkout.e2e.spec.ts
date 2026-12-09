@@ -50,7 +50,6 @@ test('müşteri sepete ekleyip sipariş talebi gönderebilir', async ({ page }) 
   // Boş form: Türkçe alan hataları ve ilk hatalı alana odak
   await page.getByRole('button', { name: 'Sipariş talebini gönder' }).click()
   await expect(page.getByText('Ad soyad yazın')).toBeVisible()
-  await expect(page.getByText('KVKK aydınlatma metnini okuduğunuzu onaylamanız gerekiyor')).toBeVisible()
   await expect(page.locator('#name')).toBeFocused()
 
   // Telefon yazarken biçimlenir
@@ -62,9 +61,6 @@ test('müşteri sepete ekleyip sipariş talebi gönderebilir', async ({ page }) 
   await page.locator('#city').selectOption('İzmir')
   await page.locator('#district').fill('Karşıyaka')
   await page.locator('#address').fill('Test Mah. Deneme Sok. No 1')
-  await page.locator('input[name=preInfo]').check()
-  await page.locator('input[name=contract]').check()
-  await page.locator('input[name=kvkk]').check()
 
   // Spam koruması 3 saniyeden kısa sürede gönderilen formu reddeder
   await page.waitForTimeout(3500)

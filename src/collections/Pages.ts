@@ -7,11 +7,10 @@ import { revalidateHooks } from '@/hooks/revalidateSite'
 export const FOOTER_GROUPS = [
   { label: 'Kurumsal', value: 'kurumsal' },
   { label: 'Sipariş', value: 'siparis' },
-  { label: 'Yasal', value: 'yasal' },
   { label: 'Footer\'da gösterme', value: 'yok' },
 ] as const
 
-// Hakkımızda, SSS, yasal metinler gibi sabit içerikli sayfalar. Adresleri: /<url-adı>
+// Hakkımızda, SSS gibi sabit içerikli sayfalar. Adresleri: /<url-adı>
 export const Pages: CollectionConfig = {
   slug: 'pages',
   labels: {
@@ -22,8 +21,7 @@ export const Pages: CollectionConfig = {
     group: 'Ayarlar',
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'footerGroup', 'updatedAt'],
-    description:
-      'Hakkımızda, SSS ve yasal metinler. Yasal sayfaların URL adını değiştirme: sipariş formundaki onay kutuları bu adreslere bağlı.',
+    description: 'Hakkımızda, İletişim, SSS gibi sabit sayfalar. Footer\'daki yerini ve sırasını buradan seçebilirsin.',
   },
   defaultSort: 'title',
   access: {

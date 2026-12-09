@@ -49,11 +49,6 @@ export const orderInputSchema = z.object({
     )
     .min(1, 'Sepetiniz boş')
     .max(MAX_LINES, 'Sepette çok fazla satır var'),
-  consents: z.object({
-    preInfo: z.literal(true, { error: 'Ön bilgilendirme formunu onaylamanız gerekiyor' }),
-    contract: z.literal(true, { error: 'Mesafeli satış sözleşmesini onaylamanız gerekiyor' }),
-    kvkk: z.literal(true, { error: 'KVKK aydınlatma metnini okuduğunuzu onaylamanız gerekiyor' }),
-  }),
   // Spam koruması: gizli alan (insanlar boş bırakır) ve formun açıldığı an (ms)
   website: z.string().optional().default(''),
   startedAt: z.number(),
